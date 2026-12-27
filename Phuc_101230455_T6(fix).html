@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-mode="manager">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T6 – Kinh tế Xây dựng: Tổng mức đầu tư & Hiệu quả Dự án Liên ngành</title>
+  <style>
+    /* =========================================================================
+       1. HỆ THỐNG 5 CHỦ ĐỀ NỀN SÁNG / TỐI (CSS VARIABLES)
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --header-bg: #ffffff;
+      --input-bg: #ffffff;
+      --tooltip-bg: #0f172a;
+      --tooltip-text: #f8fafc;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --c-1: #1e40af; --c-2: #16a34a; --c-3: #d97706;
+      --c-4: #64748b; --c-5: #be123c; --c-6: #7c3aed;
+      --cf-pos: #0284c7; --cf-neg: #dc2626;
+      --line-simple: #16a34a; --line-disc: #f59e0b;
+    }
+
+    [data-theme="warm"] {
+      --bg: #faf6ef;
+      --surface: #fffdf9;
+      --surface-alt: #f3ece0;
+      --border: #e6dccb;
+      --border-strong: #d3c4ab;
+      --text: #2c241b;
+      --text-muted: #5c4e3d;
+      --text-light: #7c6b57;
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --primary-soft: #fef3c7;
+      --accent: #0f766e;
+      --accent-soft: #ecfdf5;
+      --warn: #9a3412;
+      --warn-soft: #ffedd5;
+      --warn-border: #fed7aa;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --header-bg: #fffdf9;
+      --input-bg: #ffffff;
+      --tooltip-bg: #2c241b;
+      --tooltip-text: #fffdf9;
+      --shadow: 0 2px 12px rgba(44, 36, 27, 0.06);
+      --c-1: #1e3a8a; --c-2: #15803d; --c-3: #b45309;
+      --c-4: #78716c; --c-5: #9f1239; --c-6: #6d28d9;
+      --cf-pos: #0f766e; --cf-neg: #b91c1c;
+      --line-simple: #15803d; --line-disc: #d97706;
+    }
+
+    [data-theme="ocean"] {
+      --bg: #eef5fc;
+      --surface: #ffffff;
+      --surface-alt: #e3effa;
+      --border: #cde0f2;
+      --border-strong: #a7c7e7;
+      --text: #0b2540;
+      --text-muted: #355678;
+      --text-light: #597a9c;
+      --primary: #0b4f8c;
+      --primary-hover: #083b69;
+      --primary-soft: #e0f0ff;
+      --accent: #0284c7;
+      --accent-soft: #f0f9ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #0f766e;
+      --success-soft: #f0fdfa;
+      --success-border: #99f6e4;
+      --header-bg: #ffffff;
+      --input-bg: #ffffff;
+      --tooltip-bg: #0b2540;
+      --tooltip-text: #f0f9ff;
+      --shadow: 0 2px 14px rgba(11, 79, 140, 0.08);
+      --c-1: #0b4f8c; --c-2: #0d9488; --c-3: #d97706;
+      --c-4: #64748b; --c-5: #e11d48; --c-6: #6366f1;
+      --cf-pos: #0284c7; --cf-neg: #dc2626;
+      --line-simple: #0d9488; --line-disc: #f59e0b;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+      --success-border: rgba(74, 222, 128, 0.35);
+      --header-bg: #1e293b;
+      --input-bg: #0f172a;
+      --tooltip-bg: #f8fafc;
+      --tooltip-text: #0f172a;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --c-1: #38bdf8; --c-2: #4ade80; --c-3: #fbbf24;
+      --c-4: #94a3b8; --c-5: #fb7185; --c-6: #a78bfa;
+      --cf-pos: #38bdf8; --cf-neg: #f87171;
+      --line-simple: #4ade80; --line-disc: #fbbf24;
+    }
+
+    [data-theme="midnight"] {
+      --bg: #09090b;
+      --surface: #18181b;
+      --surface-alt: #27272a;
+      --border: #2e2e33;
+      --border-strong: #3f3f46;
+      --text: #fafafa;
+      --text-muted: #d4d4d8;
+      --text-light: #a1a1aa;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --danger-border: rgba(251, 113, 133, 0.45);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --success-border: rgba(52, 211, 153, 0.4);
+      --header-bg: #121215;
+      --input-bg: #09090b;
+      --tooltip-bg: #fafafa;
+      --tooltip-text: #09090b;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      --c-1: #38bdf8; --c-2: #10b981; --c-3: #f59e0b;
+      --c-4: #a1a1aa; --c-5: #fb7185; --c-6: #c084fc;
+      --cf-pos: #10b981; --cf-neg: #fb7185;
+      --line-simple: #34d399; --line-disc: #f59e0b;
+    }
+
+    /* =========================================================================
+       2. CƠ BẢN & KIỂM SOÁT 2 CHẾ ĐỘ XEM (MODE 1 vs MODE 2)
+       ========================================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    [data-mode="manager"] .showcase-only { display: none !important; }
+    [data-mode="showcase"] .manager-only { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary); color: #ffffff;
+      font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    [data-theme="dark"] .brand-badge,
+    [data-theme="midnight"] .brand-badge { color: #09090b; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.25; }
+    .brand p { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .mode-switch, .theme-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 4px;
+      background: var(--surface-alt); padding: 4px;
+      border-radius: 11px; border: 1px solid var(--border-strong);
+    }
+
+    .mode-btn, .theme-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 6px 11px; border-radius: 7px; font-size: 0.78rem;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .theme-btn { font-size: 0.74rem; padding: 6px 9px; font-weight: 600; }
+    .mode-btn:hover, .theme-btn:hover { color: var(--text); background: var(--surface); }
+    .mode-btn.active, .theme-btn.active {
+      background: var(--primary); color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+    [data-theme="dark"] .mode-btn.active, [data-theme="midnight"] .mode-btn.active,
+    [data-theme="dark"] .theme-btn.active, [data-theme="midnight"] .theme-btn.active { color: #09090b; }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Thanh chuyển đổi 2 Bộ số liệu nổi bật */
+    .dataset-bar {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dataset-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+
+    .ds-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .ds-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .ds-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+    }
+    [data-theme="dark"] .ds-btn.active, [data-theme="midnight"] .ds-btn.active { color: #09090b; }
+
+    .ds-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .ds-status.custom {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1rem; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-title::before {
+      content: ""; width: 4px; height: 18px; border-radius: 4px;
+      background: var(--primary); display: inline-block;
+    }
+
+    /* Bảng Đáp Số 3 Mức Bài Tập */
+    .hw-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 960px) { .hw-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .hw-grid { grid-template-columns: 1fr; } }
+
+    .hw-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hw-tag {
+      font-size: 0.72rem; font-weight: 800; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .hw-name { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    .hw-val { font-size: 1.38rem; font-weight: 800; color: var(--text); }
+    .hw-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    /* Mode 2: Sơ đồ Dự án Liên ngành */
+    .hero-showcase {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-head h2 { font-size: 1.24rem; font-weight: 800; }
+    .hero-head p { font-size: 0.86rem; color: var(--text-muted); max-width: 780px; margin: 4px 0 14px; }
+
+    .inter-flow {
+      display: grid;
+      grid-template-columns: 1.35fr auto 0.9fr auto 0.85fr;
+      gap: 12px; align-items: center;
+    }
+    @media (max-width: 1020px) {
+      .inter-flow { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+
+    .dept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    @media (max-width: 520px) { .dept-grid { grid-template-columns: 1fr; } }
+
+    .dept-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; cursor: pointer;
+      transition: all 0.16s ease; text-align: left; font-family: inherit; color: var(--text);
+    }
+    .dept-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .dept-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .dept-top { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; color: var(--primary); }
+    .dept-val { font-size: 0.95rem; font-weight: 800; margin-top: 3px; }
+    .dept-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .flow-arrow { font-size: 1.4rem; font-weight: 800; color: var(--primary); text-align: center; }
+
+    .t6-hub {
+      background: var(--primary); color: #ffffff; border-radius: 14px;
+      padding: 16px; text-align: center; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+    [data-theme="dark"] .t6-hub, [data-theme="midnight"] .t6-hub { color: #09090b; }
+    .t6-hub h3 { font-size: 1rem; font-weight: 800; }
+    .t6-hub p { font-size: 0.78rem; opacity: 0.92; margin-top: 4px; }
+    .t6-hub .hub-num { font-size: 1.32rem; font-weight: 900; margin-top: 8px; }
+
+    .out-nodes { display: flex; flex-direction: column; gap: 10px; }
+    .out-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 11px; padding: 10px 12px;
+    }
+    .out-card h4 { font-size: 0.84rem; font-weight: 800; color: var(--accent); }
+    .out-card p { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    .dept-drawer {
+      margin-top: 14px; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 14px 16px; display: none;
+    }
+    .dept-drawer.show { display: block; }
+
+    /* Kết luận Lời / Lỗ */
+    .verdict-card {
+      border-radius: 16px; padding: 18px 20px;
+      border: 2px solid var(--success-border); background: var(--success-soft);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 13px;
+    }
+    .verdict-card.warn { border-color: var(--warn-border); background: var(--warn-soft); }
+    .verdict-card.loss { border-color: var(--danger-border); background: var(--danger-soft); }
+    .verdict-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .verdict-badge {
+      display: inline-flex; padding: 5px 13px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; background: var(--success); color: #ffffff;
+    }
+    .verdict-card.warn .verdict-badge { background: var(--warn); }
+    .verdict-card.loss .verdict-badge { background: var(--danger); }
+    .verdict-headline { font-size: 1.22rem; font-weight: 800; margin-top: 6px; color: var(--success); }
+    .verdict-card.warn .verdict-headline { color: var(--warn); }
+    .verdict-card.loss .verdict-headline { color: var(--danger); }
+    .verdict-comment {
+      font-size: 0.9rem; color: var(--text); line-height: 1.65;
+      background: var(--surface); padding: 13px 15px; border-radius: 11px; border: 1px solid var(--border);
+    }
+
+    .checklist-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 960px) { .checklist-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .checklist-grid { grid-template-columns: 1fr; } }
+
+    .check-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
+    .check-item-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .check-item-val { font-size: 0.85rem; font-weight: 700; margin-top: 3px; }
+
+    .pill-pass {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border);
+    }
+    .pill-fail {
+      font-size: 0.68rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border);
+    }
+
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px 17px; box-shadow: var(--shadow); }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
+    .kpi-value { margin-top: 6px; font-size: 1.46rem; font-weight: 800; color: var(--primary); }
+    .kpi-value.profit { color: var(--success); }
+    .kpi-value.loss { color: var(--danger); }
+    .kpi-unit { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-left: 4px; }
+    .kpi-sub { margin-top: 4px; font-size: 0.77rem; color: var(--text-light); }
+
+    /* Con trượt What-If */
+    .sliders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .sliders-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .sliders-grid { grid-template-columns: 1fr; } }
+
+    .slider-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; }
+    .slider-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .slider-top label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+    .slider-val { font-size: 0.92rem; font-weight: 800; color: var(--primary); }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 7px; border-radius: 999px;
+      background: var(--border-strong); outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--primary); cursor: pointer;
+      border: 2px solid var(--surface); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+    }
+    .slider-bounds { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-light); margin-top: 4px; }
+    .scenario-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-strong); }
+
+    /* 4 Biểu đồ SVG */
+    .charts-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    @media (max-width: 980px) { .charts-2col { grid-template-columns: 1fr; } }
+
+    .svg-wrap { width: 100%; overflow-x: auto; position: relative; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.78rem; color: var(--text-muted); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+    .chart-tooltip {
+      position: fixed; pointer-events: none; z-index: 999;
+      background: var(--tooltip-bg); color: var(--tooltip-text);
+      padding: 8px 11px; border-radius: 8px; font-size: 0.78rem; line-height: 1.45;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); opacity: 0; transition: opacity 0.12s ease; max-width: 260px;
+    }
+    .chart-tooltip.show { opacity: 1; }
+    .svg-hoverable { cursor: pointer; transition: opacity 0.12s ease; }
+    .svg-hoverable:hover { opacity: 0.82; }
+
+    /* Buttons, Inputs, Tables */
+    .btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { padding: 4px 9px; font-size: 0.74rem; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    [data-theme="dark"] .btn-primary, [data-theme="midnight"] .btn-primary { color: #09090b; }
+    .btn-primary:hover { background: var(--primary-hover); color: #ffffff; }
+    [data-theme="dark"] .btn-primary:hover, [data-theme="midnight"] .btn-primary:hover { color: #09090b; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+
+    .pill-toggle {
+      display: inline-flex; background: var(--surface-alt);
+      padding: 3px; border-radius: 9px; border: 1px solid var(--border);
+    }
+    .pill-toggle button {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 0.75rem;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .pill-toggle button.active { background: var(--primary); color: #ffffff; }
+    [data-theme="dark"] .pill-toggle button.active, [data-theme="midnight"] .pill-toggle button.active { color: #09090b; }
+
+    .params-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    @media (max-width: 960px) { .params-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .params-grid { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+    .field input {
+      padding: 7px 9px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--input-bg); color: var(--text); font-size: 0.88rem; outline: none;
+    }
+    .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+
+    .direct-box {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+      background: var(--primary-soft); border: 1px dashed var(--primary);
+      border-radius: 11px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .direct-box { grid-template-columns: 1fr; } }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 11px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.82rem; }
+    thead th {
+      background: var(--surface-alt); color: var(--text-muted); font-weight: 700;
+      text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    thead th.num, tbody td.num { text-align: right; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+    tbody tr.row-missing { background: var(--danger-soft); }
+    tbody tr.row-hv { background: var(--success-soft); font-weight: 600; }
+    tbody tr.row-hv-ck { background: var(--primary-soft); font-weight: 600; }
+    tbody td { padding: 6px 8px; vertical-align: middle; }
+
+    .cell-input, .cell-select {
+      width: 100%; padding: 5px 6px; border-radius: 6px; border: 1px solid transparent;
+      background: transparent; color: var(--text); font-size: 0.81rem; font-family: inherit; outline: none;
+    }
+    .cell-input:hover, .cell-select:hover { border-color: var(--border-strong); background: var(--input-bg); }
+    .cell-input:focus, .cell-select:focus { border-color: var(--primary); background: var(--input-bg); }
+    .cell-input.num-inp { text-align: right; }
+    .cell-input.dg-err { border: 1.5px solid var(--danger) !important; background: var(--danger-soft) !important; color: var(--danger); font-weight: 700; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    @media (max-width: 820px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); border-radius: 10px; padding: 12px 14px;
+    }
+    .step-title { font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
+    .step-line { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 3px; word-break: break-word; }
+    .step-line strong { color: var(--primary); }
+
+    .json-preview {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; font-size: 0.78rem;
+      max-height: 240px; overflow: auto; white-space: pre; color: var(--text);
+    }
+
+    .json-warn {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: var(--warn);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .json-warn.show { display: block; }
+
+    .toast-global {
+      position: fixed; bottom: 20px; right: 20px; z-index: 999;
+      background: var(--success); color: #ffffff;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast-global.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div id="chartTooltip" class="chart-tooltip"></div>
+  <div id="globalToast" class="toast-global">Đã sao chép!</div>
+
+  <!-- HEADER: 2 MODE & 5 THEME -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">T6</div>
+        <div>
+          <h1>T6 – Kinh Tế Xây Dựng: TMĐT & Hiệu Quả Dự Án</h1>
+          <p id="headerSub">Chế độ Quản lý & Kỹ thuật · Hỗ trợ nộp bài tập về nhà & xuất JSON</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-switch" role="group" aria-label="Chế độ xem">
+          <button type="button" class="mode-btn active" data-mode-val="manager">🛠 Quản lý & Kỹ thuật</button>
+          <button type="button" class="mode-btn" data-mode-val="showcase">🌐 Dự án Liên ngành</button>
+        </div>
+
+        <div class="theme-bar" role="group" aria-label="Giao diện sáng tối">
+          <button type="button" class="theme-btn" data-theme-val="light">☀️ Sáng</button>
+          <button type="button" class="theme-btn" data-theme-val="warm">📜 Giấy ấm</button>
+          <button type="button" class="theme-btn" data-theme-val="ocean">🌊 Xanh KT</button>
+          <button type="button" class="theme-btn" data-theme-val="dark">🌙 Tối dịu</button>
+          <button type="button" class="theme-btn" data-theme-val="midnight">🌌 Đêm sâu</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. THANH CHUYỂN ĐỔI NHANH 2 BỘ SỐ LIỆU -->
+    <section class="dataset-bar" aria-label="Chọn bộ số liệu">
+      <div class="dataset-tabs">
+        <button type="button" id="btnDsSample" class="ds-btn active">📋 Bộ số mẫu chuẩn (29 hạng mục · Mặc định)</button>
+        <button type="button" id="btnDsPersonal" class="ds-btn">🎯 Bộ số cá nhân (Bài tập về nhà)</button>
+      </div>
+      <div id="selfCheckPill" class="ds-status">✔ ĐẠT · Khớp 100% đáp số Bộ số mẫu chuẩn</div>
+    </section>
+
+    <!-- 2. MODE 2 ONLY: SƠ ĐỒ DỰ ÁN LIÊN NGÀNH -->
+    <section class="hero-showcase showcase-only">
+      <div class="hero-head">
+        <h2>Bức Tranh Dự Án Liên Ngành — Nhà Xưởng Cơ Khí Thông Minh</h2>
+        <p>
+          Ngành <strong>T6 – Kinh tế Xây dựng</strong> tổng hợp khối lượng & thiết bị từ <strong>6 ngành kỹ thuật</strong> thành Tổng mức đầu tư, lập dòng tiền 10 năm đánh giá <strong>Lời / Lỗ</strong> và xuất dữ liệu sang <strong>T7 QLDA</strong>, <strong>T9 Dashboard AI</strong>. Bấm vào từng ngành để xem chi tiết hạng mục.
+        </p>
+      </div>
+
+      <div class="inter-flow">
+        <div id="deptCardsGrid" class="dept-grid"></div>
+        <div class="flow-arrow" aria-hidden="true">➔</div>
+        <div class="t6-hub">
+          <h3>T6 · Kinh tế Xây dựng</h3>
+          <p>Tổng hợp dự toán, lập TMĐT & hiệu quả tài chính</p>
+          <div id="hubTmdtVal" class="hub-num mono">38,59 tỷ</div>
+          <p id="hubNpvVal" class="mono">NPV: +43,15 tỷ · IRR: 30,40%</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">➔</div>
+        <div class="out-nodes">
+          <div class="out-card">
+            <h4>T7 · QLDA & BIM</h4>
+            <p>Nhận <code>chi_phi_theo_ma</code> phân bổ TMĐT theo tiến độ & vẽ <strong>Đường cong S</strong>.</p>
+          </div>
+          <div class="out-card">
+            <h4>T9 · Dashboard & AI</h4>
+            <p>Nhận <code>kinh-te.json</code> (TMĐT, NPV, IRR, dòng tiền, độ nhạy) để giám sát dự án.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="deptDrawer" class="dept-drawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong id="deptDrawerTitle" style="font-size:0.92rem;">Chi tiết hạng mục</strong>
+          <button type="button" id="btnCloseDrawer" class="btn btn-sm">Đóng ×</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã</th><th>Tên hạng mục</th><th>Nhóm</th><th>Đơn vị</th>
+                <th class="num">Khối lượng</th><th class="num">Đơn giá (tr.đ)</th><th class="num">Thành tiền (tr.đ)</th>
+              </tr>
+            </thead>
+            <tbody id="deptDrawerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODE 1 ONLY: BẢNG TÓM TẮT ĐÁP SỐ 3 MỨC BÀI TẬP (CÓ NÚT SAO CHÉP SỐ) -->
+    <section class="card manager-only">
+      <div class="card-header">
+        <h2 class="card-title">Đáp Số 3 Mức Bài Tập Về Nhà (Bấm Sao Chép Để Điền Vào Ô Web)</h2>
+        <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">Số sao chép không có dấu chấm hàng nghìn</span>
+      </div>
+      <div class="hw-grid">
+        <div class="hw-box">
+          <div>
+            <div class="hw-tag">Mức 1 · Chi phí máy SX</div>
+            <div class="hw-name">C_máy = Σ(nᵢ × ĐGᵢ)</div>
+          </div>
+          <div class="hw-val mono" id="hwCmay">20.550 tr.đ</div>
+          <div class="hw-foot">
+            <span class="mono" style="font-size:0.72rem; color:var(--text-light);" id="hwCmayRaw">20550</span>
+            <button type="button" class="btn btn-sm btn-primary" data-copy-target="hwCmayRaw">Sao chép số</button>
+          </div>
+        </div>
+
+        <div class="hw-box">
+          <div>
+            <div class="hw-tag">Mức 2 · Doanh thu 100% CS</div>
+            <div class="hw-name">DT = SL × p / 1000</div>
+          </div>
+          <div class="hw-val mono" id="hwDT100">63.000 tr.đ</div>
+          <div class="hw-foot">
+            <span class="mono" style="font-size:0.72rem; color:var(--text-light);" id="hwDT100Raw">63000</span>
+            <button type="button" class="btn btn-sm btn-primary" data-copy-target="hwDT100Raw">Sao chép số</button>
+          </div>
+        </div>
+
+        <div class="hw-box">
+          <div>
+            <div class="hw-tag">Mức 3a · Cộng trước thuế</div>
+            <div class="hw-name">G_tt = G_xd + G_tb + 3 khoản</div>
+          </div>
+          <div class="hw-val mono" id="hwGtt">31.894,88 tr.đ</div>
+          <div class="hw-foot">
+            <span class="mono" style="font-size:0.72rem; color:var(--text-light);" id="hwGttRaw">31894.88</span>
+            <button type="button" class="btn btn-sm btn-primary" data-copy-target="hwGttRaw">Sao chép số</button>
+          </div>
+        </div>
+
+        <div class="hw-box">
+          <div>
+            <div class="hw-tag">Mức 3b · Tổng mức đầu tư</div>
+            <div class="hw-name">TMĐT = G_tt + VAT + DP</div>
+          </div>
+          <div class="hw-val mono" id="hwTmdt">38.592,80 tr.đ</div>
+          <div class="hw-foot">
+            <span class="mono" style="font-size:0.72rem; color:var(--text-light);" id="hwTmdtRaw">38592.8</span>
+            <button type="button" class="btn btn-sm btn-primary" data-copy-target="hwTmdtRaw">Sao chép số</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHUNG CẢ 2 MODE: KẾT LUẬN LỜI / LỖ & 4 THẺ KPI -->
+    <section id="verdictCard" class="verdict-card">
+      <div class="verdict-top">
+        <div>
+          <span id="verdictBadge" class="verdict-badge">✔ DỰ ÁN CÓ LỜI — KHẢ THI CAO</span>
+          <h2 id="verdictHeadline" class="verdict-headline">Dự án tạo ra giá trị ròng dương</h2>
+        </div>
+        <div class="mono" style="font-size:0.84rem; font-weight:700; color:var(--text-muted);" id="breakevenBadge">
+          Giá hòa vốn (NPV = 0): 220,8 nghìn đ/sp
+        </div>
+      </div>
+      <div id="verdictComment" class="verdict-comment"></div>
+      <div id="checklistGrid" class="checklist-grid"></div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Tổng mức đầu tư (TMĐT)</span></div>
+        <div class="kpi-value mono"><span id="kpiTmdt">38.592,8</span><span class="kpi-unit">tr.đ</span></div>
+        <div class="kpi-sub mono" id="kpiTmdtSub">≈ 38,59 tỷ đồng</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Giá trị hiện tại ròng (NPV)</span><span id="kpiNpvPill" class="pill-pass">LỜI</span></div>
+        <div id="kpiNpvWrap" class="kpi-value mono profit"><span id="kpiNpv">43.150,5</span><span class="kpi-unit">tr.đ</span></div>
+        <div class="kpi-sub mono" id="kpiNpvSub">≈ 43,15 tỷ đ (r = 10%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Suất thu hồi nội bộ (IRR)</span></div>
+        <div id="kpiIrrWrap" class="kpi-value mono profit"><span id="kpiIrr">30,40</span><span class="kpi-unit">%</span></div>
+        <div class="kpi-sub mono" id="kpiIrrSub">Cao hơn r = 10% (+20,40%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span>Thời gian hoàn vốn</span></div>
+        <div class="kpi-value mono"><span id="kpiHv">3,20</span><span class="kpi-unit">năm</span></div>
+        <div class="kpi-sub mono" id="kpiHvSub">Có chiết khấu: 3,96 năm</div>
+      </div>
+    </section>
+
+    <!-- 5. CHUNG CẢ 2 MODE: 6 CON TRƯỢT WHAT-IF THỜI GIAN THỰC -->
+    <section class="card">
+      <div class="card-header">
+        <h3 class="card-title">Mô Phỏng Kịch Bản Tương Tác (6 Con Trượt What-If)</h3>
+        <button type="button" id="btnResetSliders" class="btn">↺ Đặt lại theo bộ số đang chọn</button>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_p">Giá bán sản phẩm (p)</label>
+            <span id="val_sl_p" class="slider-val mono">350 nghìn đ</span>
+          </div>
+          <input type="range" id="sl_p" min="180" max="450" step="1" value="350" />
+          <div class="slider-bounds mono"><span>180k</span><span>Hòa vốn: <b id="slBreakHint">220,8k</b></span><span>450k</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_SL">Sản lượng năm (SL)</label>
+            <span id="val_sl_SL" class="slider-val mono">180.000 sp</span>
+          </div>
+          <input type="range" id="sl_SL" min="80000" max="240000" step="2000" value="180000" />
+          <div class="slider-bounds mono"><span>80.000</span><span>Mặc định bộ số</span><span>240.000</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_r">Suất chiết khấu (r)</label>
+            <span id="val_sl_r" class="slider-val mono">10,0%</span>
+          </div>
+          <input type="range" id="sl_r" min="4" max="25" step="0.5" value="10" />
+          <div class="slider-bounds mono"><span>4%</span><span>Chuẩn: 10%</span><span>25%</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_kNVL">Tỷ lệ chi phí NVL</label>
+            <span id="val_sl_kNVL" class="slider-val mono">60% DT</span>
+          </div>
+          <input type="range" id="sl_kNVL" min="45" max="75" step="1" value="60" />
+          <div class="slider-bounds mono"><span>45%</span><span>Chuẩn: 60%</span><span>75%</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_capex">Hệ số quy mô vốn đầu tư</label>
+            <span id="val_sl_capex" class="slider-val mono">100%</span>
+          </div>
+          <input type="range" id="sl_capex" min="70" max="150" step="2" value="100" />
+          <div class="slider-bounds mono"><span>70%</span><span>Chuẩn: 100%</span><span>150%</span></div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-top">
+            <label for="sl_n">Đời dự án (n)</label>
+            <span id="val_sl_n" class="slider-val mono">10 năm</span>
+          </div>
+          <input type="range" id="sl_n" min="5" max="15" step="1" value="10" />
+          <div class="slider-bounds mono"><span>5 năm</span><span>Chuẩn: 10 năm</span><span>15 năm</span></div>
+        </div>
+      </div>
+
+      <div class="scenario-bar">
+        <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Kịch bản thử nhanh:</span>
+        <button type="button" class="btn btn-success" data-preset="base">Kịch bản Mặc định</button>
+        <button type="button" class="btn btn-danger" data-preset="loss">Kịch bản Lỗ</button>
+        <button type="button" class="btn" data-preset="breakeven">Kịch bản Hòa vốn (NPV = 0)</button>
+        <button type="button" class="btn btn-primary" data-preset="optimistic">Kịch bản Tăng trưởng (Giá +10%)</button>
+      </div>
+    </section>
+
+    <!-- 6. CHUNG CẢ 2 MODE: 4 BIỂU ĐỒ SVG TƯƠNG TÁC -->
+    <section class="charts-2col">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">1. Cơ Cấu Tổng Mức Đầu Tư</h3>
+          <div class="pill-toggle" id="donutToggle">
+            <button type="button" class="active" data-donut="tmdt">Khoản mục TMĐT</button>
+            <button type="button" data-donut="dept">6 Ngành liên kết</button>
+          </div>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svgDonut" viewBox="0 0 500 255" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">2. Dòng Tiền Năm t & Đường Hoàn Vốn</h3>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">Đơn vị: tỷ đồng</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svgCashflow" viewBox="0 0 560 255" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:var(--cf-pos);"></span>CF dương</span>
+          <span><span class="legend-dot" style="background:var(--cf-neg);"></span>CF₀ (-TMĐT)</span>
+          <span><span class="legend-dot" style="background:var(--line-simple);"></span>Lũy kế CF</span>
+          <span><span class="legend-dot" style="background:var(--line-disc);"></span>Lũy kế DCF (Chiết khấu)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">3. Đường Cong NPV Theo Suất Chiết Khấu r</h3>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">r = 0% → 35% (Cắt 0 tại IRR)</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svgNpvCurve" viewBox="0 0 560 255" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">4. Độ Nhạy NPV Theo 5 Mức Giá Bán (-10% → +10%)</h3>
+          <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">Bấm cột để áp dụng giá</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="svgSensitivity" viewBox="0 0 560 255" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MODE 1 ONLY: NHẬP LIỆU BẢNG 5 MÁY SX, NGUỒN G_xd/G_tb & THAM SỐ -->
+    <section class="card manager-only">
+      <div class="card-header">
+        <h3 class="card-title">A. Bảng 5 Loại Máy Sản Xuất (Mức 1: C_máy)</h3>
+        <button type="button" id="btnAddMay" class="btn btn-sm btn-primary">+ Thêm máy</button>
+      </div>
+      <div class="table-wrap" style="margin-bottom:16px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:40px; text-align:center;">#</th>
+              <th>Tên loại máy</th>
+              <th class="num" style="width:110px;">Số lượng (máy)</th>
+              <th class="num" style="width:140px;">Đơn giá (tr.đ/máy)</th>
+              <th class="num" style="width:140px;">Thành tiền (tr.đ)</th>
+              <th style="width:40px; text-align:center;">×</th>
+            </tr>
+          </thead>
+          <tbody id="mayTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card-header" style="margin-top:8px;">
+        <h3 class="card-title">B. Nguồn Chi Phí G_xd & G_tb + Tham Số Tài Chính</h3>
+        <div class="pill-toggle" id="sourceToggle">
+          <button type="button" class="active" data-src="direct">Nhập trực tiếp G_xd, G_tb</button>
+          <button type="button" data-src="table29">Tính từ bảng 29 hạng mục (+15%)</button>
+        </div>
+      </div>
+
+      <!-- Ô nhập trực tiếp G_xd, G_tb (khi chọn Nhập trực tiếp) -->
+      <div id="directGBox" class="direct-box">
+        <div class="field">
+          <label for="in_directGxd">Chi phí xây dựng G_xd (tr.đ)</label>
+          <input type="text" id="in_directGxd" class="mono" value="4520.8" />
+        </div>
+        <div class="field">
+          <label for="in_directGtb">Chi phí thiết bị G_tb (tr.đ)</label>
+          <input type="text" id="in_directGtb" class="mono" value="25640" />
+        </div>
+      </div>
+
+      <!-- Bảng 29 hạng mục (khi chọn Tính từ bảng 29 hạng mục) -->
+      <div id="table29Wrap" style="display:none; margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div class="pill-toggle" id="filterGroup">
+            <button type="button" class="active" data-fgrp="all">Tất cả</button>
+            <button type="button" data-fgrp="xay-dung">xay-dung</button>
+            <button type="button" data-fgrp="dien">dien</button>
+            <button type="button" data-fgrp="thiet-bi">thiet-bi</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btnAddRow29" class="btn btn-sm btn-primary">+ Thêm hạng mục</button>
+            <button type="button" id="btnReset29" class="btn btn-sm">Khôi phục 29 HM</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px; text-align:center;">#</th>
+                <th style="width:105px;">Mã</th>
+                <th>Tên hạng mục</th>
+                <th style="width:105px;">Nhóm</th>
+                <th style="width:68px;">Ngành</th>
+                <th style="width:72px;">Đơn vị</th>
+                <th class="num" style="width:88px;">Khối lượng</th>
+                <th class="num" style="width:98px;">Đơn giá</th>
+                <th class="num" style="width:110px;">Thành tiền</th>
+                <th style="width:36px; text-align:center;">×</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Các tỷ lệ & tham số tài chính -->
+      <div class="params-grid">
+        <div class="field"><label for="in_kKhac">XD khác k_khác (%)</label><input type="text" id="in_kKhac" class="mono" value="15" /></div>
+        <div class="field"><label for="in_kQLDA">QLDA (%)</label><input type="text" id="in_kQLDA" class="mono" value="2" /></div>
+        <div class="field"><label for="in_kTV">Tư vấn (% G_xd)</label><input type="text" id="in_kTV" class="mono" value="5" /></div>
+        <div class="field"><label for="in_kCK">Chi phí khác (%)</label><input type="text" id="in_kCK" class="mono" value="3" /></div>
+        <div class="field"><label for="in_tVAT">Thuế VAT (%)</label><input type="text" id="in_tVAT" class="mono" value="10" /></div>
+        <div class="field"><label for="in_kDP">Dự phòng (%)</label><input type="text" id="in_kDP" class="mono" value="10" /></div>
+        <div class="field"><label for="in_NLD">Lao động (người)</label><input type="text" id="in_NLD" class="mono" value="40" /></div>
+        <div class="field"><label for="in_w">Lương (tr.đ/tháng)</label><input type="text" id="in_w" class="mono" value="12" /></div>
+        <div class="field"><label for="in_E">Điện năng E (kWh)</label><input type="text" id="in_E" class="mono" value="766483.2" /></div>
+        <div class="field"><label for="in_pd">Giá điện (đ/kWh)</label><input type="text" id="in_pd" class="mono" value="2500" /></div>
+        <div class="field"><label for="in_kBT">Bảo trì (% G_tb)</label><input type="text" id="in_kBT" class="mono" value="2" /></div>
+        <div class="field"><label for="in_tN">Thuế TNDN (%)</label><input type="text" id="in_tN" class="mono" value="20" /></div>
+      </div>
+    </section>
+
+    <!-- 8. MODE 1 ONLY: CÁC BƯỚC TÍNH CHI TIẾT -->
+    <section class="card manager-only">
+      <div class="card-header">
+        <h3 class="card-title">Các Bước Tính Chi Tiết (Mức 1 → Mức 2 → Mức 3 → Dòng Tiền → Hiệu Quả)</h3>
+        <button type="button" id="btnCopySteps" class="btn btn-sm">Sao chép thuyết minh</button>
+      </div>
+      <div id="stepsGrid" class="steps-grid"></div>
+    </section>
+
+    <!-- 9. MODE 1 ONLY: BẢNG DÒNG TIỀN 10 NĂM -->
+    <section class="card manager-only">
+      <div class="card-header">
+        <h3 class="card-title">Bảng Dòng Tiền Chi Tiết Năm 0 → n (triệu đồng)</h3>
+        <div style="display:flex; gap:8px; font-size:0.75rem;">
+          <span class="pill-pass">Xanh lá: Hoàn vốn giản đơn</span>
+          <span style="padding:2px 7px; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-weight:700;">Xanh dương: Hoàn vốn CK</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:center;">Năm</th>
+              <th class="num">CS (%)</th>
+              <th class="num">Doanh thu</th>
+              <th class="num">Chi phí VH</th>
+              <th class="num">Khấu hao</th>
+              <th class="num">LNTT</th>
+              <th class="num">Thuế TNDN</th>
+              <th class="num">CF<sub>t</sub></th>
+              <th class="num">Lũy kế CF</th>
+              <th class="num">Lũy kế DCF</th>
+            </tr>
+          </thead>
+          <tbody id="cashflowTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. MODE 1 ONLY: XUẤT FILE JSON (NX-JSON v1) -->
+    <section class="card manager-only">
+      <div class="card-header">
+        <h3 class="card-title">Xuất Kết Quả JSON (Chuẩn NX-JSON v1 · Nộp Mục 3)</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" id="btnCopySampleJson" class="btn btn-success">📋 Sao chép JSON Bộ số mẫu chuẩn (Nộp Mục 3)</button>
+          <button type="button" id="btnDownloadJson" class="btn btn-primary">⬇ Tải file kinh-te.json</button>
+        </div>
+      </div>
+      <div id="jsonWarnBox" class="json-warn">
+        ⚠ Lưu ý: Bạn đang xem dữ liệu khác Bộ số mẫu chuẩn (29 hạng mục). Mục 3 bài tập yêu cầu JSON của Bộ số mẫu mặc định — hãy bấm nút xanh <strong>"Sao chép JSON Bộ số mẫu chuẩn (Nộp Mục 3)"</strong> hoặc chuyển về tab Bộ số mẫu chuẩn trước khi tải file.
+      </div>
+      <pre id="jsonPreview" class="json-preview mono"></pre>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // PHẦN 1: DỮ LIỆU MẪU CHUẨN & BỘ SỐ CÁ NHÂN (BÀI TẬP VỀ NHÀ)
+    // =========================================================================
+    const MAY_CA_NHAN = [
+      { ten: 'Máy tiện CNC', sl: 6, dg: 1800 },
+      { ten: 'Máy phay CNC', sl: 3, dg: 2500 },
+      { ten: 'Máy mài',      sl: 2, dg: 600  },
+      { ten: 'Máy hàn',      sl: 4, dg: 150  },
+      { ten: 'Máy nén khí',  sl: 1, dg: 450  }
+    ];
+
+    const MAY_MAU_CHUAN = [
+      { ten: 'Máy tiện CNC', sl: 6, dg: 1800 },
+      { ten: 'Máy phay CNC', sl: 4, dg: 2500 },
+      { ten: 'Máy mài',      sl: 4, dg: 600  },
+      { ten: 'Máy hàn',      sl: 6, dg: 150  },
+      { ten: 'Máy nén khí',  sl: 2, dg: 450  }
+    ];
+
+    const DU_LIEU_29_HM = [
+      { ma: 'TB-MAY-1',   ten: 'Máy tiện CNC',              nhom: 'thiet-bi', nganh: 'T1', dv: 'máy',     kl: 6,      dg: 1800 },
+      { ma: 'TB-MAY-2',   ten: 'Máy phay CNC',              nhom: 'thiet-bi', nganh: 'T1', dv: 'máy',     kl: 4,      dg: 2500 },
+      { ma: 'TB-MAY-3',   ten: 'Máy mài',                   nhom: 'thiet-bi', nganh: 'T1', dv: 'máy',     kl: 4,      dg: 600  },
+      { ma: 'TB-MAY-4',   ten: 'Máy hàn',                   nhom: 'thiet-bi', nganh: 'T1', dv: 'máy',     kl: 6,      dg: 150  },
+      { ma: 'TB-MAY-5',   ten: 'Máy nén khí',               nhom: 'thiet-bi', nganh: 'T1', dv: 'máy',     kl: 2,      dg: 450  },
+      { ma: 'TB-CAUTRUC', ten: 'Cầu trục dầm đôi',          nhom: 'thiet-bi', nganh: 'T2', dv: 'bộ',      kl: 1,      dg: 1200 },
+      { ma: 'KC-RAY',     ten: 'Ray cầu trục',              nhom: 'xay-dung', nganh: 'T2', dv: 'm',       kl: 72,     dg: 1.2  },
+      { ma: 'KC-DAMCT',   ten: 'Dầm cầu trục thép',         nhom: 'xay-dung', nganh: 'T2', dv: 'tấn',     kl: 10.8,   dg: 45   },
+      { ma: 'D-MBA',      ten: 'Máy biến áp',               nhom: 'thiet-bi', nganh: 'T3', dv: 'kVA',     kl: 320,    dg: 0.45 },
+      { ma: 'D-TUBU',     ten: 'Tủ tụ bù',                  nhom: 'thiet-bi', nganh: 'T3', dv: 'kVAr',    kl: 100,    dg: 0.6  },
+      { ma: 'D-TUTONG',   ten: 'Tủ điện tổng ACB',          nhom: 'dien',     nganh: 'T3', dv: 'tủ',      kl: 1,      dg: 250  },
+      { ma: 'D-CAP-185',  ten: 'Cáp Cu/XLPE tổng',          nhom: 'dien',     nganh: 'T3', dv: 'm',       kl: 60,     dg: 2.6  },
+      { ma: 'D-DEN',      ten: 'Đèn LED highbay 150 W',     nhom: 'dien',     nganh: 'T3', dv: 'bộ',      kl: 58,     dg: 2.5  },
+      { ma: 'D-PHANPHOI', ten: 'Tủ, cáp phân phối tới máy', nhom: 'dien',     nganh: 'T3', dv: 'kW',      kl: 354,    dg: 1.2  },
+      { ma: 'DT-CBNHIET', ten: 'Cảm biến nhiệt PT100',      nhom: 'thiet-bi', nganh: 'T4', dv: 'cái',     kl: 22,     dg: 3.5  },
+      { ma: 'DT-CBRUNG',  ten: 'Cảm biến rung 3 trục',      nhom: 'thiet-bi', nganh: 'T4', dv: 'cái',     kl: 22,     dg: 8    },
+      { ma: 'DT-GATEWAY', ten: 'Gateway ESP32 + tủ',        nhom: 'thiet-bi', nganh: 'T4', dv: 'bộ',      kl: 3,      dg: 6    },
+      { ma: 'DT-PHANMEM', ten: 'Phần mềm giám sát',         nhom: 'thiet-bi', nganh: 'T4', dv: 'gói',     kl: 1,      dg: 150  },
+      { ma: 'XD-DAO',     ten: 'Đào đất hố móng',           nhom: 'xay-dung', nganh: 'T5', dv: 'm³',      kl: 92.61,  dg: 0.12 },
+      { ma: 'XD-BTMONG',  ten: 'Bê tông móng B25',          nhom: 'xay-dung', nganh: 'T5', dv: 'm³',      kl: 18.9,   dg: 2.2  },
+      { ma: 'XD-BTCOT',   ten: 'Bê tông cột B25',           nhom: 'xay-dung', nganh: 'T5', dv: 'm³',      kl: 30.24,  dg: 3    },
+      { ma: 'XD-THEP',    ten: 'Cốt thép móng, cột',        nhom: 'xay-dung', nganh: 'T5', dv: 'tấn',     kl: 6.3504, dg: 22   },
+      { ma: 'XD-KCMAI',   ten: 'Kết cấu thép mái',          nhom: 'xay-dung', nganh: 'T5', dv: 'tấn',     kl: 25.92,  dg: 38   },
+      { ma: 'XD-TON',     ten: 'Lợp tôn mái',               nhom: 'xay-dung', nganh: 'T5', dv: 'm²',      kl: 933.12, dg: 0.28 },
+      { ma: 'XD-NEN',     ten: 'Bê tông nền 20 cm',         nhom: 'xay-dung', nganh: 'T5', dv: 'm³',      kl: 172.8,  dg: 2    },
+      { ma: 'MT-XLNT',    ten: 'Trạm XLNT hợp khối',        nhom: 'thiet-bi', nganh: 'T8', dv: 'm³/ngày', kl: 8,      dg: 60   },
+      { ma: 'MT-BEDH',    ten: 'Bể điều hòa BTCT',          nhom: 'xay-dung', nganh: 'T8', dv: 'm³',      kl: 2.5,    dg: 4.5  },
+      { ma: 'MT-ONGDUNG', ten: 'Ống đứng uPVC D110',        nhom: 'xay-dung', nganh: 'T8', dv: 'm',       kl: 54,     dg: 0.25 },
+      { ma: 'MT-MANGXOI', ten: 'Máng xối tôn',              nhom: 'xay-dung', nganh: 'T8', dv: 'm',       kl: 72,     dg: 0.35 }
+    ];
+
+    const THONG_TIN_NGANH = {
+      T1: { ten: 'T1 · Công nghiệp', moTa: '5 máy sản xuất & sản lượng năm',  mau: 'var(--c-1)' },
+      T5: { ten: 'T5 · Xây dựng',    moTa: 'Kết cấu thép mái, cột, móng, nền', mau: 'var(--c-2)' },
+      T2: { ten: 'T2 · Cơ khí',      moTa: 'Cầu trục dầm đôi, dầm & ray',     mau: 'var(--c-3)' },
+      T3: { ten: 'T3 · Điện',        moTa: 'MBA 320 kVA, cáp & 766.483 kWh',  mau: 'var(--c-6)' },
+      T8: { ten: 'T8 · Môi trường',  moTa: 'Trạm XLNT 8 m³/ngđ & thoát nước', mau: 'var(--c-5)' },
+      T4: { ten: 'T4 · Điện tử IoT', moTa: '44 cảm biến, 3 gateway, PM',      mau: 'var(--c-4)' }
+    };
+
+    // Trạng thái ứng dụng
+    let activeDataset = 'sample';   // 'sample' (Mặc định) | 'personal'
+    let sourceMode = 'table29';     // 'table29' | 'direct'
+    let dsMay = [];
+    let dsHangMuc = [];
+    let locNhom = 'all';
+    let donutView = 'tmdt';
+    let nganhDangMo = null;
+    let kqHienTai = null;
+    let thuyetMinhText = '';
+
+    // =========================================================================
+    // PHẦN 2: TIỆN ÍCH ĐỌC & ĐỊNH DẠNG SỐ
+    // =========================================================================
+    function docSo(val, fallback = 0) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : fallback;
+      const num = parseFloat(String(val ?? '').trim().replace(/\s+/g, '').replace(',', '.'));
+      return Number.isFinite(num) ? num : fallback;
+    }
+
+    function fmtVN(so, soLe = 1) {
+      if (so === null || so === undefined || !Number.isFinite(so)) return '—';
+      return so.toLocaleString('vi-VN', { minimumFractionDigits: soLe, maximumFractionDigits: soLe });
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('globalToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg = 'Đã sao chép!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // PHẦN 3: HÀM TÍNH TOÁN THUẦN TÚY tinhToan(dauVao)
+    // - Tách biệt hoàn toàn khỏi DOM, dùng chung cho cả 2 bộ số liệu & xuất JSON
+    // =========================================================================
+    function tinhNPV(mangCF, rThapPhan) {
+      let s = 0;
+      for (let t = 0; t < mangCF.length; t++) s += mangCF[t] / Math.pow(1 + rThapPhan, t);
+      return s;
+    }
+
+    function tinhIRR(mangCF) {
+      let a = -0.90, b = 1.00;
+      let fa = tinhNPV(mangCF, a), fb = tinhNPV(mangCF, b);
+      if (fa * fb > 0) { b = 5.00; fb = tinhNPV(mangCF, b); }
+      if (!Number.isFinite(fa) || !Number.isFinite(fb) || fa * fb > 0) return null;
+      for (let i = 0; i < 100; i++) {
+        const m = (a + b) / 2;
+        const fm = tinhNPV(mangCF, m);
+        if (fa * fm <= 0) { b = m; fb = fm; } else { a = m; fa = fm; }
+      }
+      return ((a + b) / 2) * 100;
+    }
+
+    function tinhDongTien(TMDT, G_tb, ts) {
+      const n = Math.max(1, Math.round(ts.n));
+      const r = ts.r / 100;
+      const tN = ts.tN / 100;
+      const kNVL = ts.kNVL / 100;
+      const kBT = ts.kBT / 100;
+
+      const KH = TMDT / n;
+      const luongNam = ts.NLD * ts.w * 12;
+      const baoTriNam = kBT * G_tb;
+
+      const bang = [{
+        t: 0, csPct: 0, DT: 0, CP: 0, KH: 0, LNTT: 0, Thue: 0,
+        CF: -TMDT, luyKeCF: -TMDT, DCF: -TMDT, luyKeDCF: -TMDT
+      }];
+      const mangCF = [-TMDT];
+
+      let luyKeCF = -TMDT, luyKeDCF = -TMDT;
+      let T_hv = null, namHv = null, T_hv_ck = null, namHvCk = null;
+      let cfHoatDongDuong = true;
+
+      for (let t = 1; t <= n; t++) {
+        const csPct = t === 1 ? ts.cs1 : (t === 2 ? ts.cs2 : 100);
+        const cs = csPct / 100;
+        const DT = (ts.SL * cs * ts.p) / 1000;
+        const CP = kNVL * DT + luongNam + (ts.E * cs * ts.pd) / 1e6 + baoTriNam;
+        const LNTT = DT - CP - KH;
+        const Thue = Math.max(0, LNTT) * tN;
+        const CF = LNTT - Thue + KH;
+        const DCF = CF / Math.pow(1 + r, t);
+        if (CF <= 0) cfHoatDongDuong = false;
+
+        const prevCF = luyKeCF, prevDCF = luyKeDCF;
+        luyKeCF += CF;
+        luyKeDCF += DCF;
+
+        if (T_hv === null && luyKeCF >= 0 && CF > 0) {
+          T_hv = (t - 1) + Math.abs(prevCF) / CF;
+          namHv = t;
+        }
+        if (T_hv_ck === null && luyKeDCF >= 0 && DCF > 0) {
+          T_hv_ck = (t - 1) + Math.abs(prevDCF) / DCF;
+          namHvCk = t;
+        }
+
+        bang.push({ t, csPct, DT, CP, KH, LNTT, Thue, CF, luyKeCF, DCF, luyKeDCF });
+        mangCF.push(CF);
+      }
+
+      return { bang, mangCF, KH, NPV: luyKeDCF, IRR: tinhIRR(mangCF), T_hv, namHv, T_hv_ck, namHvCk, cfHoatDongDuong };
+    }
+
+    function tinhToan(dauVao) {
+      const { mayList = [], hangMuc = [], source = 'direct', directGxd = 4520.8, directGtb = 25640, thamSo: ts } = dauVao;
+      const heSoVon = (ts.capexScale ?? 100) / 100;
+
+      // Mức 1: Chi phí mua 5 máy sản xuất
+      let C_may = 0;
+      const chiTietMay = mayList.map((m) => {
+        const sl = docSo(m.sl, 0), dg = docSo(m.dg, 0);
+        const tt = sl * dg;
+        C_may += tt;
+        return { ...m, sl, dg, tt };
+      });
+
+      // Mức 2: Doanh thu năm ở 100% công suất
+      const DT_100 = (ts.SL * ts.p) / 1000;
+
+      // Tính bảng 29 hạng mục (luôn tính để dùng cho Sơ đồ 6 ngành & chế độ bảng 29 HM)
+      let T_xd = 0, T_dien = 0, G_tb_29 = 0;
+      const tongTheoNganh = { T1: 0, T2: 0, T3: 0, T4: 0, T5: 0, T8: 0 };
+
+      const chiTietHM = hangMuc.map((hm) => {
+        const kl = docSo(hm.kl, 0);
+        const dgGoc = docSo(hm.dg, 0);
+        const dgHieuLuc = dgGoc * heSoVon;
+        const thanhTien = kl * dgHieuLuc;
+        if (hm.nhom === 'xay-dung') T_xd += thanhTien;
+        else if (hm.nhom === 'dien') T_dien += thanhTien;
+        else if (hm.nhom === 'thiet-bi') G_tb_29 += thanhTien;
+        if (tongTheoNganh[hm.nganh] !== undefined) tongTheoNganh[hm.nganh] += thanhTien;
+        return { ...hm, kl, dg: dgGoc, dgHieuLuc, thanhTien, thieuDG: dgGoc <= 0 };
+      });
+
+      const C_xd = T_xd + T_dien;
+      const G_xd_29 = C_xd * (1 + ts.kKhac / 100);
+
+      // Chọn G_xd và G_tb theo nguồn đang bật
+      const G_xd = source === 'direct' ? docSo(directGxd, 0) * heSoVon : G_xd_29;
+      const G_tb = source === 'direct' ? docSo(directGtb, 0) * heSoVon : G_tb_29;
+
+      // Mức 3: Chi phí gián tiếp & Tổng mức đầu tư
+      const G_QLDA = (ts.kQLDA / 100) * (G_xd + G_tb);
+      const G_TV = (ts.kTV / 100) * G_xd;
+      const G_K = (ts.kCK / 100) * (G_xd + G_tb);
+      const G_tt = G_xd + G_tb + G_QLDA + G_TV + G_K;
+      const VAT = (ts.tVAT / 100) * G_tt;
+      const G_DP = (ts.kDP / 100) * (G_tt + VAT);
+      const TMDT = G_tt + VAT + G_DP;
+
+      // Dòng tiền & Hiệu quả tài chính
+      const hq = tinhDongTien(TMDT, G_tb, ts);
+
+      // Giá bán hòa vốn tài chính (NPV = 0)
+      let pHoaVon = null;
+      let lo = 0, hi = Math.max(ts.p * 5, 1000);
+      if (tinhDongTien(TMDT, G_tb, { ...ts, p: lo }).NPV <= 0 && tinhDongTien(TMDT, G_tb, { ...ts, p: hi }).NPV >= 0) {
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2;
+          if (tinhDongTien(TMDT, G_tb, { ...ts, p: mid }).NPV < 0) lo = mid; else hi = mid;
+        }
+        pHoaVon = (lo + hi) / 2;
+      }
+
+      // Độ nhạy 5 mức giá bán (-10%, -5%, 0%, +5%, +10%)
+      const doNhay = [-10, -5, 0, 5, 10].map((pct) => {
+        const pMoi = ts.p * (1 + pct / 100);
+        const sub = tinhDongTien(TMDT, G_tb, { ...ts, p: pMoi });
+        return { pct, giaBan: pMoi, NPV: sub.NPV, IRR: sub.IRR };
+      });
+
+      return {
+        thamSo: ts, source, C_may, chiTietMay, DT_100,
+        chiTietHM, tongTheoNganh, T_xd, T_dien, C_xd,
+        G_xd, G_tb, G_QLDA, G_TV, G_K, G_tt, VAT, G_DP, TMDT,
+        ...hq, pHoaVon, doNhay
+      };
+    }
+
+    function taoJsonChuan(kq) {
+      const tongTrucTiep29 = kq.chiTietHM.reduce((a, b) => a + b.thanhTien, 0) || 1;
+      const chiPhiTheoMa = kq.chiTietHM.map((hm) => ({
+        ma: hm.ma,
+        ten: hm.ten,
+        nhom: hm.nhom,
+        nganh: hm.nganh,
+        thanh_tien_trieu: Number(hm.thanhTien.toFixed(2)),
+        phan_bo_TMDT_trieu: Number(((hm.thanhTien / tongTrucTiep29) * kq.TMDT).toFixed(2))
+      }));
+
+      return {
+        chuan: 'NX-JSON v1',
+        nhom: 'T6',
+        nganh: 'kinh-te',
+        ten_nganh: 'Kinh tế xây dựng',
+        du_an: 'Nhà xưởng cơ khí liên ngành',
+        thoi_gian: new Date().toISOString(),
+        ket_qua: {
+          TMDT_trieu: Number(kq.TMDT.toFixed(1)),
+          NPV_trieu: Number(kq.NPV.toFixed(1)),
+          IRR_pct: kq.IRR !== null ? Number(kq.IRR.toFixed(2)) : null,
+          T_hoan_von_nam: kq.T_hv !== null ? Number(kq.T_hv.toFixed(2)) : null,
+          T_hoan_von_chiet_khau_nam: kq.T_hv_ck !== null ? Number(kq.T_hv_ck.toFixed(2)) : null,
+          G_xd_trieu: Number(kq.G_xd.toFixed(1)),
+          G_tb_trieu: Number(kq.G_tb.toFixed(1)),
+          G_tt_trieu: Number(kq.G_tt.toFixed(1))
+        },
+        dong_tien: kq.bang.map((r) => ({
+          nam: r.t,
+          cong_suat_pct: r.csPct,
+          DT_trieu: Number(r.DT.toFixed(1)),
+          CP_trieu: Number(r.CP.toFixed(1)),
+          KH_trieu: Number(r.KH.toFixed(1)),
+          LNTT_trieu: Number(r.LNTT.toFixed(1)),
+          Thue_trieu: Number(r.Thue.toFixed(1)),
+          CF_trieu: Number(r.CF.toFixed(1)),
+          DCF_trieu: Number(r.DCF.toFixed(1))
+        })),
+        do_nhay_gia_ban: kq.doNhay.map((d) => ({
+          muc_pct: d.pct,
+          gia_ban_nghin: Number(d.giaBan.toFixed(1)),
+          NPV_trieu: Number(d.NPV.toFixed(1)),
+          IRR_pct: d.IRR !== null ? Number(d.IRR.toFixed(2)) : null
+        })),
+        chi_phi_theo_ma: chiPhiTheoMa
+      };
+    }
+
+    // =========================================================================
+    // PHẦN 4: TOOLTIP & 4 BIỂU ĐỒ SVG TƯƠNG TÁC
+    // =========================================================================
+    const tooltipEl = document.getElementById('chartTooltip');
+    function showTip(ev, html) {
+      tooltipEl.innerHTML = html;
+      tooltipEl.classList.add('show');
+      tooltipEl.style.left = Math.min(window.innerWidth - 270, ev.clientX + 14) + 'px';
+      tooltipEl.style.top = Math.max(10, ev.clientY - 12) + 'px';
+    }
+    function hideTip() { tooltipEl.classList.remove('show'); }
+    function ganTooltip(svgEl) {
+      svgEl.querySelectorAll('[data-tip]').forEach((el) => {
+        el.addEventListener('mousemove', (ev) => showTip(ev, el.getAttribute('data-tip')));
+        el.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    function veDonut(kq) {
+      const svg = document.getElementById('svgDonut');
+      let slices = [], centerTop = 'TMĐT', centerVal = fmtVN(kq.TMDT / 1000, 2) + ' tỷ';
+      if (donutView === 'tmdt') {
+        slices = [
+          { ten: 'Thiết bị G_tb', val: kq.G_tb, col: 'var(--c-1)' },
+          { ten: 'Xây dựng G_xd', val: kq.G_xd, col: 'var(--c-2)' },
+          { ten: 'Dự phòng',      val: kq.G_DP, col: 'var(--c-5)' },
+          { ten: 'Thuế VAT',      val: kq.VAT,  col: 'var(--c-4)' },
+          { ten: 'QLDA+TV+Khác',  val: kq.G_QLDA + kq.G_TV + kq.G_K, col: 'var(--c-3)' }
+        ];
+      } else {
+        centerTop = '6 Ngành gốc';
+        const tong6 = Object.values(kq.tongTheoNganh).reduce((a, b) => a + b, 0);
+        centerVal = fmtVN(tong6 / 1000, 2) + ' tỷ';
+        ['T1', 'T5', 'T2', 'T3', 'T8', 'T4'].forEach((k) => {
+          slices.push({ ten: THONG_TIN_NGANH[k].ten, val: kq.tongTheoNganh[k], col: THONG_TIN_NGANH[k].mau });
+        });
+      }
+
+      const total = slices.reduce((a, s) => a + s.val, 0) || 1;
+      const cx = 128, cy = 128, r = 82, sw = 34, C = 2 * Math.PI * r;
+      let offset = 0;
+      let html = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--surface-alt)" stroke-width="${sw}"/>`;
+
+      slices.forEach((s, idx) => {
+        const pct = s.val / total, dash = pct * C, ly = 34 + idx * 36;
+        html += `
+          <circle class="svg-hoverable" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.col}" stroke-width="${sw}"
+            stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
+            transform="rotate(-90 ${cx} ${cy})"
+            data-tip="<b>${esc(s.ten)}</b><br/>Giá trị: ${fmtVN(s.val, 1)} tr.đ (${fmtVN(s.val / 1000, 2)} tỷ)<br/>Tỷ trọng: ${fmtVN(pct * 100, 1)}%"/>
+          <rect x="255" y="${ly - 9}" width="11" height="11" rx="3" fill="${s.col}"/>
+          <text x="273" y="${ly}" font-size="11.5" font-weight="700" fill="var(--text)">${esc(s.ten)}</text>
+          <text x="273" y="${ly + 14}" font-size="10.5" fill="var(--text-muted)" font-family="monospace">${fmtVN(s.val / 1000, 2)} tỷ (${fmtVN(pct * 100, 1)}%)</text>
+        `;
+        offset += dash;
+      });
+
+      html += `
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-muted)">${centerTop}</text>
+        <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--text)" font-family="monospace">${centerVal}</text>
+      `;
+      svg.innerHTML = html;
+      ganTooltip(svg);
+    }
+
+    function veCashflow(kq) {
+      const svg = document.getElementById('svgCashflow');
+      const bang = kq.bang;
+      const W = 560, H = 255, padL = 48, padR = 16, padT = 22, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      const allVals = [];
+      bang.forEach(r => allVals.push(r.CF / 1000, r.luyKeCF / 1000, r.luyKeDCF / 1000));
+      const maxY = Math.max(5, ...allVals), minY = Math.min(-5, ...allVals);
+      const range = (maxY - minY) || 1;
+      const toY = (v) => padT + ((maxY - v) / range) * plotH;
+      const zeroY = toY(0);
+
+      const slotW = plotW / bang.length, barW = Math.min(26, slotW * 0.54);
+      let html = `
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--text-muted)" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="10" fill="var(--text-light)" font-family="monospace">0</text>
+        <text x="${padL - 6}" y="${padT + 6}" text-anchor="end" font-size="9.5" fill="var(--text-light)" font-family="monospace">+${fmtVN(maxY, 0)}</text>
+        <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9.5" fill="var(--text-light)" font-family="monospace">${fmtVN(minY, 0)}</text>
+      `;
+
+      let pathS = '', pathD = '';
+      bang.forEach((r, i) => {
+        const cx = padL + i * slotW + slotW / 2, cfTy = r.CF / 1000, yCF = toY(cfTy);
+        const by = cfTy >= 0 ? yCF : zeroY, bh = Math.max(1.5, Math.abs(yCF - zeroY));
+        const tip = `<b>Năm ${r.t}</b><br/>CF: ${fmtVN(cfTy, 2)} tỷ đ<br/>Lũy kế CF: ${fmtVN(r.luyKeCF / 1000, 2)} tỷ đ<br/>Lũy kế DCF: ${fmtVN(r.luyKeDCF / 1000, 2)} tỷ đ`;
+        html += `
+          <rect class="svg-hoverable" x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" fill="${cfTy >= 0 ? 'var(--cf-pos)' : 'var(--cf-neg)'}" rx="2.5" opacity="0.82" data-tip="${esc(tip)}"/>
+          <text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="monospace">${r.t}</text>
+        `;
+        pathS += (i === 0 ? 'M' : 'L') + ` ${cx.toFixed(1)} ${toY(r.luyKeCF / 1000).toFixed(1)} `;
+        pathD += (i === 0 ? 'M' : 'L') + ` ${cx.toFixed(1)} ${toY(r.luyKeDCF / 1000).toFixed(1)} `;
+      });
+
+      html += `
+        <path d="${pathS}" fill="none" stroke="var(--line-simple)" stroke-width="2.4"/>
+        <path d="${pathD}" fill="none" stroke="var(--line-disc)" stroke-width="2.4" stroke-dasharray="5,3"/>
+      `;
+      if (kq.T_hv !== null && kq.T_hv <= kq.thamSo.n) {
+        html += `<circle cx="${padL + (kq.T_hv + 0.5) * slotW}" cy="${zeroY}" r="4.5" fill="var(--line-simple)" stroke="var(--surface)" stroke-width="1.5"/>`;
+      }
+      if (kq.T_hv_ck !== null && kq.T_hv_ck <= kq.thamSo.n) {
+        html += `<circle cx="${padL + (kq.T_hv_ck + 0.5) * slotW}" cy="${zeroY}" r="4.5" fill="var(--line-disc)" stroke="var(--surface)" stroke-width="1.5"/>`;
+      }
+      svg.innerHTML = html;
+      ganTooltip(svg);
+    }
+
+    function veNpvCurve(kq) {
+      const svg = document.getElementById('svgNpvCurve');
+      const W = 560, H = 255, padL = 52, padR = 20, padT = 22, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxR = 35;
+
+      const pts = [];
+      for (let rPct = 0; rPct <= maxR; rPct += 1) pts.push({ r: rPct, npv: tinhNPV(kq.mangCF, rPct / 100) / 1000 });
+
+      const maxY = Math.max(4, ...pts.map(p => p.npv)), minY = Math.min(-4, ...pts.map(p => p.npv));
+      const range = (maxY - minY) || 1;
+      const toX = (r) => padL + (r / maxR) * plotW;
+      const toY = (v) => padT + ((maxY - v) / range) * plotH;
+      const zeroY = toY(0);
+
+      let html = `
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${Math.max(0, zeroY - padT)}" fill="var(--success)" opacity="0.07"/>
+        <rect x="${padL}" y="${zeroY}" width="${plotW}" height="${Math.max(0, H - padB - zeroY)}" fill="var(--danger)" opacity="0.07"/>
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--text-muted)" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="10" fill="var(--text-light)" font-family="monospace">0</text>
+        <text x="${padL - 6}" y="${padT + 8}" text-anchor="end" font-size="9.5" fill="var(--success)" font-family="monospace">+${fmtVN(maxY, 0)}tỷ</text>
+        <text x="${padL - 6}" y="${H - padB}" text-anchor="end" font-size="9.5" fill="var(--danger)" font-family="monospace">${fmtVN(minY, 0)}tỷ</text>
+      `;
+
+      [0, 5, 10, 15, 20, 25, 30, 35].forEach((rv) => {
+        html += `<text x="${toX(rv)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="monospace">${rv}%</text>`;
+      });
+
+      const dPath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(p.r).toFixed(1)} ${toY(p.npv).toFixed(1)}`).join(' ');
+      html += `<path d="${dPath}" fill="none" stroke="var(--primary)" stroke-width="2.6"/>`;
+
+      if (kq.IRR !== null && kq.IRR >= 0 && kq.IRR <= maxR) {
+        const xIrr = toX(kq.IRR);
+        html += `
+          <circle class="svg-hoverable" cx="${xIrr}" cy="${zeroY}" r="5.5" fill="var(--warn)" stroke="var(--surface)" stroke-width="2"
+            data-tip="<b>Suất thu hồi nội bộ (IRR)</b><br/>IRR = ${fmtVN(kq.IRR, 2)}% (NPV = 0)"/>
+          <text x="${Math.min(W - 45, Math.max(padL + 35, xIrr))}" y="${zeroY - 10}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--warn)" font-family="monospace">IRR=${fmtVN(kq.IRR, 2)}%</text>
+        `;
+      }
+
+      const curR = Math.min(maxR, Math.max(0, kq.thamSo.r));
+      const cx = toX(curR), cy = toY(kq.NPV / 1000);
+      html += `
+        <line x1="${cx}" y1="${zeroY}" x2="${cx}" y2="${cy}" stroke="var(--primary)" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <circle class="svg-hoverable" cx="${cx}" cy="${cy}" r="6" fill="${kq.NPV >= 0 ? 'var(--success)' : 'var(--danger)'}" stroke="var(--surface)" stroke-width="2"
+          data-tip="<b>Điểm hiện tại</b><br/>r = ${fmtVN(kq.thamSo.r, 1)}%<br/>NPV = ${fmtVN(kq.NPV / 1000, 2)} tỷ đ"/>
+      `;
+      svg.innerHTML = html;
+      ganTooltip(svg);
+    }
+
+    function veSensitivity(kq) {
+      const svg = document.getElementById('svgSensitivity');
+      const W = 560, H = 255, padL = 52, padR = 20, padT = 26, padB = 38;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const rows = kq.doNhay;
+      const vals = rows.map(r => r.NPV / 1000);
+      const maxY = Math.max(3, ...vals), minY = Math.min(-3, ...vals);
+      const range = (maxY - minY) || 1;
+      const toY = (v) => padT + ((maxY - v) / range) * plotH;
+      const zeroY = toY(0);
+      const slotW = plotW / rows.length, barW = Math.min(54, slotW * 0.56);
+
+      let html = `
+        <line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="var(--text-muted)" stroke-width="1.4"/>
+        <text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="10" fill="var(--text-light)" font-family="monospace">0</text>
+      `;
+
+      rows.forEach((r, i) => {
+        const cx = padL + i * slotW + slotW / 2, v = r.NPV / 1000, yV = toY(v);
+        const by = v >= 0 ? yV : zeroY, bh = Math.max(2, Math.abs(yV - zeroY));
+        const col = v >= 0 ? 'var(--success)' : 'var(--danger)';
+        const tip = `<b>Giá bán ${r.pct > 0 ? '+' : ''}${r.pct}% (${fmtVN(r.giaBan, 1)}k)</b><br/>NPV = ${fmtVN(v, 2)} tỷ đ<br/>IRR = ${r.IRR !== null ? fmtVN(r.IRR, 2) + '%' : 'N/A'}<br/><i>Bấm để áp dụng giá này</i>`;
+        html += `
+          <rect class="svg-hoverable" x="${cx - barW / 2}" y="${by}" width="${barW}" height="${bh}" fill="${col}" rx="4"
+            stroke="${r.pct === 0 ? 'var(--text)' : 'none'}" stroke-width="${r.pct === 0 ? '2' : '0'}"
+            data-apply-p="${r.giaBan.toFixed(1)}" data-tip="${esc(tip)}"/>
+          <text x="${cx}" y="${v >= 0 ? by - 6 : by + bh + 12}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${col}" font-family="monospace">${v >= 0 ? '+' : ''}${fmtVN(v, 2)}</text>
+          <text x="${cx}" y="${H - 18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)" font-family="monospace">${r.pct > 0 ? '+' : ''}${r.pct}%</text>
+          <text x="${cx}" y="${H - 5}" text-anchor="middle" font-size="9.5" fill="var(--text-light)" font-family="monospace">${fmtVN(r.giaBan, 0)}k</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+      ganTooltip(svg);
+    }
+
+    // =========================================================================
+    // PHẦN 5: NẠP BỘ SỐ LIỆU & CẬP NHẬT GIAO DIỆN
+    // =========================================================================
+    function napBoSoLieu(loai) {
+      activeDataset = loai;
+      document.getElementById('btnDsPersonal').classList.toggle('active', loai === 'personal');
+      document.getElementById('btnDsSample').classList.toggle('active', loai === 'sample');
+
+      // Đặt lại các tham số tài chính chuẩn
+      document.getElementById('in_kKhac').value = 15;
+      document.getElementById('in_kQLDA').value = 2;
+      document.getElementById('in_kTV').value = 5;
+      document.getElementById('in_kCK').value = 3;
+      document.getElementById('in_tVAT').value = 10;
+      document.getElementById('in_kDP').value = 10;
+      document.getElementById('in_NLD').value = 40;
+      document.getElementById('in_w').value = 12;
+      document.getElementById('in_E').value = 766483.2;
+      document.getElementById('in_pd').value = 2500;
+      document.getElementById('in_kBT').value = 2;
+      document.getElementById('in_tN').value = 20;
+      document.getElementById('sl_r').value = 10;
+      document.getElementById('sl_kNVL').value = 60;
+      document.getElementById('sl_capex').value = 100;
+      document.getElementById('sl_n').value = 10;
+
+      dsHangMuc = DU_LIEU_29_HM.map(x => ({ ...x }));
+
+      if (loai === 'personal') {
+        dsMay = MAY_CA_NHAN.map(x => ({ ...x }));
+        document.getElementById('sl_SL').value = 180000;
+        document.getElementById('sl_p').value = 350;
+        document.getElementById('in_directGxd').value = 4520.8;
+        document.getElementById('in_directGtb').value = 25640;
+        datNguonG('direct');
+      } else {
+        dsMay = MAY_MAU_CHUAN.map(x => ({ ...x }));
+        document.getElementById('sl_SL').value = 144000;
+        document.getElementById('sl_p').value = 300;
+        datNguonG('table29');
+      }
+
+      capNhatToanBo(true);
+    }
+
+    function datNguonG(mode) {
+      sourceMode = mode;
+      document.querySelectorAll('#sourceToggle button').forEach(b => b.classList.toggle('active', b.dataset.src === mode));
+      document.getElementById('directGBox').style.display = mode === 'direct' ? 'grid' : 'none';
+      document.getElementById('table29Wrap').style.display = mode === 'table29' ? 'block' : 'none';
+    }
+
+    function docThamSo() {
+      return {
+        kKhac: docSo(document.getElementById('in_kKhac').value, 15),
+        kQLDA: docSo(document.getElementById('in_kQLDA').value, 2),
+        kTV:   docSo(document.getElementById('in_kTV').value, 5),
+        kCK:   docSo(document.getElementById('in_kCK').value, 3),
+        tVAT:  docSo(document.getElementById('in_tVAT').value, 10),
+        kDP:   docSo(document.getElementById('in_kDP').value, 10),
+        NLD:   docSo(document.getElementById('in_NLD').value, 40),
+        w:     docSo(document.getElementById('in_w').value, 12),
+        E:     docSo(document.getElementById('in_E').value, 766483.2),
+        pd:    docSo(document.getElementById('in_pd').value, 2500),
+        kBT:   docSo(document.getElementById('in_kBT').value, 2),
+        tN:    docSo(document.getElementById('in_tN').value, 20),
+        cs1:   70, cs2: 90,
+        p:          docSo(document.getElementById('sl_p').value, 350),
+        SL:         docSo(document.getElementById('sl_SL').value, 180000),
+        r:          docSo(document.getElementById('sl_r').value, 10),
+        kNVL:       docSo(document.getElementById('sl_kNVL').value, 60),
+        capexScale: docSo(document.getElementById('sl_capex').value, 100),
+        n:          docSo(document.getElementById('sl_n').value, 10)
+      };
+    }
+
+    function capNhatToanBo(veLaiBang = false) {
+      const ts = docThamSo();
+      const kq = tinhToan({
+        mayList: dsMay,
+        hangMuc: dsHangMuc,
+        source: sourceMode,
+        directGxd: document.getElementById('in_directGxd').value,
+        directGtb: document.getElementById('in_directGtb').value,
+        thamSo: ts
+      });
+      kqHienTai = kq;
+
+      // Nhãn 6 con trượt
+      document.getElementById('val_sl_p').textContent = `${fmtVN(ts.p, 0)} nghìn đ`;
+      document.getElementById('val_sl_SL').textContent = `${fmtVN(ts.SL, 0)} sp`;
+      document.getElementById('val_sl_r').textContent = `${fmtVN(ts.r, 1)}%`;
+      document.getElementById('val_sl_kNVL').textContent = `${fmtVN(ts.kNVL, 0)}% DT`;
+      document.getElementById('val_sl_capex').textContent = `${fmtVN(ts.capexScale, 0)}%`;
+      document.getElementById('val_sl_n').textContent = `${ts.n} năm`;
+      document.getElementById('slBreakHint').textContent = kq.pHoaVon !== null ? `${fmtVN(kq.pHoaVon, 1)}k` : '—';
+
+      // Tự kiểm tra khớp đáp số chuẩn
+      const pill = document.getElementById('selfCheckPill');
+      const okPersonal = Math.abs(kq.C_may - 20550) < 0.1 && Math.abs(kq.DT_100 - 63000) < 0.1 && Math.abs(kq.G_tt - 31894.88) < 0.05 && Math.abs(kq.TMDT - 38592.8) < 0.1;
+      const okSample = Math.abs(kq.C_may - 25000) < 0.1 && Math.abs(kq.DT_100 - 43200) < 0.1 && Math.abs(kq.TMDT - 40007.1) < 0.3 && Math.abs(kq.NPV - 5066) < 1.5;
+
+      pill.classList.remove('custom');
+      if (okSample) pill.textContent = '✔ ĐẠT · Khớp 100% đáp số Bộ số mẫu chuẩn (TMĐT 40.007,1 tr.đ · NPV 5.066 · IRR 12,67%)';
+      else if (okPersonal) pill.textContent = '✔ ĐẠT · Khớp 100% đáp số Bộ số cá nhân (TMĐT 38.592,8 tr.đ)';
+      else { pill.classList.add('custom'); pill.textContent = 'ℹ Đang mô phỏng kịch bản tùy chỉnh'; }
+
+      // Cảnh báo nhỏ ở khung JSON nếu đang không ở Bộ số mẫu chuẩn
+      const warnBox = document.getElementById('jsonWarnBox');
+      if (warnBox) warnBox.classList.toggle('show', !okSample);
+
+      // Cập nhật Bảng Đáp số 3 Mức bài tập
+      document.getElementById('hwCmay').textContent = `${fmtVN(kq.C_may, 0)} tr.đ`;
+      document.getElementById('hwCmayRaw').textContent = String(Math.round(kq.C_may));
+      document.getElementById('hwDT100').textContent = `${fmtVN(kq.DT_100, 0)} tr.đ`;
+      document.getElementById('hwDT100Raw').textContent = String(Math.round(kq.DT_100));
+      document.getElementById('hwGtt').textContent = `${fmtVN(kq.G_tt, 2)} tr.đ`;
+      document.getElementById('hwGttRaw').textContent = kq.G_tt.toFixed(2);
+      document.getElementById('hwTmdt').textContent = `${fmtVN(kq.TMDT, 2)} tr.đ`;
+      document.getElementById('hwTmdtRaw').textContent = kq.TMDT.toFixed(1);
+
+      // Cập nhật Mode 2, Kết luận, KPI, 4 Biểu đồ
+      veSoDoLienNganh(kq);
+      if (nganhDangMo) moNganKeoNganh(nganhDangMo);
+      veKetLuanLoiLo(kq);
+      veKPI(kq);
+      veDonut(kq);
+      veCashflow(kq);
+      veNpvCurve(kq);
+      veSensitivity(kq);
+
+      // Cập nhật các bảng Mode 1
+      if (veLaiBang) { veBangMay(kq); veBang29(kq); }
+      veBangDongTien(kq);
+      veCacBuocTinh(kq);
+      document.getElementById('jsonPreview').textContent = JSON.stringify(taoJsonChuan(kq), null, 2);
+    }
+
+    function veSoDoLienNganh(kq) {
+      const thuTu = ['T1', 'T5', 'T2', 'T3', 'T8', 'T4'];
+      document.getElementById('deptCardsGrid').innerHTML = thuTu.map((ma) => {
+        const info = THONG_TIN_NGANH[ma];
+        return `
+          <button type="button" class="dept-card ${nganhDangMo === ma ? 'active' : ''}" data-dept="${ma}">
+            <div class="dept-top"><span>${info.ten}</span><span>Xem ▾</span></div>
+            <div class="dept-val mono">${fmtVN(kq.tongTheoNganh[ma] / 1000, 2)} tỷ đ</div>
+            <div class="dept-sub">${info.moTa}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('hubTmdtVal').textContent = `${fmtVN(kq.TMDT / 1000, 2)} tỷ`;
+      document.getElementById('hubNpvVal').textContent = `NPV: ${kq.NPV >= 0 ? '+' : ''}${fmtVN(kq.NPV / 1000, 2)} tỷ · IRR: ${kq.IRR !== null ? fmtVN(kq.IRR, 2) + '%' : 'N/A'}`;
+    }
+
+    function moNganKeoNganh(ma) {
+      nganhDangMo = ma;
+      const items = kqHienTai.chiTietHM.filter(x => x.nganh === ma);
+      const tong = items.reduce((a, b) => a + b.thanhTien, 0);
+      document.getElementById('deptDrawerTitle').textContent = `${THONG_TIN_NGANH[ma].ten} — ${items.length} hạng mục (Tổng: ${fmtVN(tong, 1)} tr.đ)`;
+      document.getElementById('deptDrawerBody').innerHTML = items.map(hm => `
+        <tr>
+          <td class="mono">${esc(hm.ma)}</td><td>${esc(hm.ten)}</td><td>${esc(hm.nhom)}</td><td>${esc(hm.dv)}</td>
+          <td class="num mono">${fmtVN(hm.kl, 2)}</td><td class="num mono">${fmtVN(hm.dgHieuLuc, 2)}</td>
+          <td class="num mono" style="font-weight:700;">${fmtVN(hm.thanhTien, 2)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('deptDrawer').classList.add('show');
+      document.querySelectorAll('.dept-card').forEach(c => c.classList.toggle('active', c.dataset.dept === ma));
+    }
+
+    function veKetLuanLoiLo(kq) {
+      const card = document.getElementById('verdictCard');
+      const { NPV, IRR, T_hv, T_hv_ck, cfHoatDongDuong, pHoaVon, thamSo: ts } = kq;
+      const okNpv = NPV > 0, okIrr = IRR !== null && IRR > ts.r, okHv = T_hv !== null && T_hv < ts.n, okHvCk = T_hv_ck !== null && T_hv_ck < ts.n;
+
+      card.classList.remove('warn', 'loss');
+      if (okNpv && okIrr && okHvCk) {
+        document.getElementById('verdictBadge').textContent = '✔ DỰ ÁN CÓ LỜI — KHẢ THI CAO';
+        document.getElementById('verdictHeadline').textContent = `Dự án LỜI ròng quy về hiện tại: +${fmtVN(NPV / 1000, 2)} tỷ đồng (+${fmtVN(NPV, 1)} tr.đ)`;
+      } else if (NPV >= 0) {
+        card.classList.add('warn');
+        document.getElementById('verdictBadge').textContent = '⚠ CẬN BIÊN HÒA VỐN — CẦN CÂN NHẮC';
+        document.getElementById('verdictHeadline').textContent = `Dự án hòa vốn / cận biên: NPV = ${fmtVN(NPV, 1)} tr.đ`;
+      } else {
+        card.classList.add('loss');
+        document.getElementById('verdictBadge').textContent = '✘ DỰ ÁN BỊ LỖ — KHÔNG KHẢ THI ĐẦU TƯ';
+        document.getElementById('verdictHeadline').textContent = `Dự án bị LỖ quy về hiện tại: ${fmtVN(NPV / 1000, 2)} tỷ đồng (${fmtVN(NPV, 1)} tr.đ)`;
+      }
+
+      document.getElementById('breakevenBadge').textContent = pHoaVon !== null
+        ? `Giá hòa vốn (NPV = 0): ${fmtVN(pHoaVon, 1)} nghìn đ/sp` : 'Giá hòa vốn: N/A';
+
+      const chenhIrr = IRR !== null ? IRR - ts.r : null;
+      document.getElementById('verdictComment').innerHTML = `
+        Với tổng mức đầu tư <strong>${fmtVN(kq.TMDT / 1000, 2)} tỷ đồng</strong>, giá bán <strong>${fmtVN(ts.p, 0)} nghìn đ/sp</strong> và sản lượng <strong>${fmtVN(ts.SL, 0)} sp/năm</strong>,
+        dự án <strong>${NPV >= 0 ? 'CÓ LỜI' : 'BỊ LỖ'} ${fmtVN(Math.abs(NPV) / 1000, 2)} tỷ đồng</strong>.
+        Suất thu hồi nội bộ <strong>IRR = ${IRR !== null ? fmtVN(IRR, 2) + '%' : 'N/A'}</strong>${chenhIrr !== null ? ` (${chenhIrr >= 0 ? 'cao hơn' : 'thấp hơn'} r = ${fmtVN(ts.r, 1)}% là <strong>${chenhIrr >= 0 ? '+' : ''}${fmtVN(chenhIrr, 2)}%</strong>)` : ''}.
+        Thời gian hoàn vốn giản đơn <strong>${T_hv !== null ? fmtVN(T_hv, 2) + ' năm' : '>' + ts.n + ' năm'}</strong>, có chiết khấu <strong>${T_hv_ck !== null ? fmtVN(T_hv_ck, 2) + ' năm' : 'chưa hoàn vốn'}</strong>.
+      `;
+
+      const checks = [
+        { ten: '1. NPV > 0', pass: okNpv, val: `${fmtVN(NPV, 1)} tr.đ` },
+        { ten: `2. IRR > r (${fmtVN(ts.r, 1)}%)`, pass: okIrr, val: IRR !== null ? `${fmtVN(IRR, 2)}%` : 'N/A' },
+        { ten: `3. Hoàn vốn < ${ts.n} năm`, pass: okHv, val: T_hv !== null ? `${fmtVN(T_hv, 2)} năm` : `>${ts.n} năm` },
+        { ten: `4. Hoàn vốn CK < ${ts.n} năm`, pass: okHvCk, val: T_hv_ck !== null ? `${fmtVN(T_hv_ck, 2)} năm` : `>${ts.n} năm` },
+        { ten: '5. Dòng tiền HĐ dương', pass: cfHoatDongDuong, val: cfHoatDongDuong ? 'CF_t > 0' : 'Có năm âm' }
+      ];
+      document.getElementById('checklistGrid').innerHTML = checks.map(c => `
+        <div class="check-item">
+          <div class="check-item-head"><span>${c.ten}</span><span class="${c.pass ? 'pill-pass' : 'pill-fail'}">${c.pass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span></div>
+          <div class="check-item-val mono">${c.val}</div>
+        </div>
+      `).join('');
+    }
+
+    function veKPI(kq) {
+      document.getElementById('kpiTmdt').textContent = fmtVN(kq.TMDT, 1);
+      document.getElementById('kpiTmdtSub').textContent = `≈ ${fmtVN(kq.TMDT / 1000, 2)} tỷ đồng`;
+      document.getElementById('kpiNpv').textContent = fmtVN(kq.NPV, 1);
+      document.getElementById('kpiNpvSub').textContent = `≈ ${fmtVN(kq.NPV / 1000, 2)} tỷ đ (r = ${fmtVN(kq.thamSo.r, 1)}%)`;
+      document.getElementById('kpiNpvWrap').className = `kpi-value mono ${kq.NPV >= 0 ? 'profit' : 'loss'}`;
+      const p = document.getElementById('kpiNpvPill');
+      p.textContent = kq.NPV >= 0 ? 'LỜI' : 'LỖ';
+      p.className = kq.NPV >= 0 ? 'pill-pass' : 'pill-fail';
+
+      const irrOk = kq.IRR !== null && kq.IRR > kq.thamSo.r;
+      document.getElementById('kpiIrr').textContent = kq.IRR !== null ? fmtVN(kq.IRR, 2) : 'N/A';
+      document.getElementById('kpiIrrSub').textContent = kq.IRR !== null ? `${irrOk ? 'Cao hơn' : 'Thấp hơn'} r = ${fmtVN(kq.thamSo.r, 1)}% (${kq.IRR >= kq.thamSo.r ? '+' : ''}${fmtVN(kq.IRR - kq.thamSo.r, 2)}%)` : 'N/A';
+      document.getElementById('kpiIrrWrap').className = `kpi-value mono ${irrOk ? 'profit' : 'loss'}`;
+
+      document.getElementById('kpiHv').textContent = kq.T_hv !== null ? fmtVN(kq.T_hv, 2) : `>${kq.thamSo.n}`;
+      document.getElementById('kpiHvSub').textContent = kq.T_hv_ck !== null ? `Có chiết khấu: ${fmtVN(kq.T_hv_ck, 2)} năm` : 'Có chiết khấu: Chưa hoàn vốn';
+    }
+
+    function veBangMay(kq) {
+      document.getElementById('mayTableBody').innerHTML = kq.chiTietMay.map((m, idx) => `
+        <tr data-midx="${idx}">
+          <td class="mono" style="text-align:center; color:var(--text-light);">${idx + 1}</td>
+          <td><input type="text" class="cell-input" data-mf="ten" value="${esc(m.ten)}" /></td>
+          <td class="num"><input type="text" class="cell-input num-inp mono" data-mf="sl" value="${m.sl}" /></td>
+          <td class="num"><input type="text" class="cell-input num-inp mono" data-mf="dg" value="${m.dg}" /></td>
+          <td class="num mono" style="font-weight:700;" data-mtt="${idx}">${fmtVN(m.tt, 1)}</td>
+          <td style="text-align:center;"><button type="button" class="btn btn-sm" data-mdel="${idx}">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function veBang29(kq) {
+      let html = '', stt = 0;
+      kq.chiTietHM.forEach((hm, idx) => {
+        if (locNhom !== 'all' && hm.nhom !== locNhom) return;
+        stt++;
+        html += `
+          <tr class="${hm.thieuDG ? 'row-missing' : ''}" data-idx="${idx}">
+            <td class="mono" style="text-align:center; color:var(--text-light);">${stt}</td>
+            <td><input type="text" class="cell-input mono" data-f="ma" value="${esc(hm.ma)}" /></td>
+            <td><input type="text" class="cell-input" data-f="ten" value="${esc(hm.ten)}" /></td>
+            <td>
+              <select class="cell-select" data-f="nhom">
+                <option value="xay-dung" ${hm.nhom === 'xay-dung' ? 'selected' : ''}>xay-dung</option>
+                <option value="dien" ${hm.nhom === 'dien' ? 'selected' : ''}>dien</option>
+                <option value="thiet-bi" ${hm.nhom === 'thiet-bi' ? 'selected' : ''}>thiet-bi</option>
+              </select>
+            </td>
+            <td class="mono">${esc(hm.nganh)}</td>
+            <td><input type="text" class="cell-input" data-f="dv" value="${esc(hm.dv)}" /></td>
+            <td class="num"><input type="text" class="cell-input num-inp mono" data-f="kl" value="${hm.kl}" /></td>
+            <td class="num"><input type="text" class="cell-input num-inp mono ${hm.thieuDG ? 'dg-err' : ''}" data-f="dg" value="${hm.dg}" /></td>
+            <td class="num mono" style="font-weight:700;" data-tt="${idx}">${fmtVN(hm.thanhTien, 2)}</td>
+            <td style="text-align:center;"><button type="button" class="btn btn-sm" data-del="${idx}">×</button></td>
+          </tr>
+        `;
+      });
+      document.getElementById('itemsTableBody').innerHTML = html;
+    }
+
+    function veBangDongTien(kq) {
+      document.getElementById('cashflowTableBody').innerHTML = kq.bang.map(r => {
+        const cls = r.t === kq.namHvCk ? 'row-hv-ck' : (r.t === kq.namHv ? 'row-hv' : '');
+        return `
+          <tr class="${cls}">
+            <td class="mono" style="text-align:center; font-weight:700;">${r.t}</td>
+            <td class="num mono">${r.t === 0 ? '—' : fmtVN(r.csPct, 0) + '%'}</td>
+            <td class="num mono">${fmtVN(r.DT, 1)}</td>
+            <td class="num mono">${fmtVN(r.CP, 1)}</td>
+            <td class="num mono">${fmtVN(r.KH, 1)}</td>
+            <td class="num mono">${fmtVN(r.LNTT, 1)}</td>
+            <td class="num mono">${fmtVN(r.Thue, 1)}</td>
+            <td class="num mono" style="font-weight:700; color:${r.CF >= 0 ? 'var(--success)' : 'var(--danger)'};">${fmtVN(r.CF, 1)}</td>
+            <td class="num mono">${fmtVN(r.luyKeCF, 1)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtVN(r.luyKeDCF, 1)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function veCacBuocTinh(kq) {
+      const ts = kq.thamSo;
+      const n1 = kq.bang[1] || { DT: 0, CP: 0, KH: 0, LNTT: 0, Thue: 0, CF: 0 };
+      const mayExpr = kq.chiTietMay.map(m => `${m.sl}×${m.dg}`).join(' + ');
+
+      document.getElementById('stepsGrid').innerHTML = `
+        <div class="step-card">
+          <div class="step-title">Mức 1: Chi phí mua máy sản xuất (C_máy)</div>
+          <div class="step-line mono">C_máy = ${mayExpr} = <strong>${fmtVN(kq.C_may, 0)} tr.đ</strong></div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">Mức 2: Doanh thu năm ở 100% công suất (DT)</div>
+          <div class="step-line mono">DT = (${fmtVN(ts.SL, 0)} × ${fmtVN(ts.p, 0)}) / 1000 = <strong>${fmtVN(kq.DT_100, 0)} tr.đ/năm</strong></div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">Mức 3a: Chi phí gián tiếp & Cộng trước thuế (G_tt)</div>
+          <div class="step-line mono">G_xd = <strong>${fmtVN(kq.G_xd, 1)}</strong> ; G_tb = <strong>${fmtVN(kq.G_tb, 1)} tr.đ</strong></div>
+          <div class="step-line mono">QLDA (${ts.kQLDA}%) = ${fmtVN(kq.G_QLDA, 2)} ; TV (${ts.kTV}%) = ${fmtVN(kq.G_TV, 2)} ; Khác (${ts.kCK}%) = ${fmtVN(kq.G_K, 2)}</div>
+          <div class="step-line mono">G_tt = <strong>${fmtVN(kq.G_tt, 2)} tr.đ</strong></div>
+        </div>
+        <div class="step-card">
+          <div class="step-title">Mức 3b: Tổng mức đầu tư (TMĐT)</div>
+          <div class="step-line mono">VAT (${ts.tVAT}%) = ${fmtVN(kq.VAT, 2)} ; Dự phòng (${ts.kDP}%) = ${fmtVN(kq.G_DP, 2)} tr.đ</div>
+          <div class="step-line mono">TMĐT = G_tt + VAT + DP = <strong>${fmtVN(kq.TMDT, 2)} tr.đ (≈ ${fmtVN(kq.TMDT / 1000, 2)} tỷ)</strong></div>
+        </div>
+        <div class="step-card" style="grid-column: 1 / -1;">
+          <div class="step-title">Dòng tiền & Đánh giá hiệu quả (NPV, IRR, Hoàn vốn)</div>
+          <div class="step-line mono">Năm 1 (cs 70%): DT₁ = ${fmtVN(n1.DT, 1)} ; CP₁ = ${fmtVN(n1.CP, 1)} ; KH = ${fmtVN(kq.KH, 1)} ; Thuế = ${fmtVN(n1.Thue, 1)} → CF₁ = <strong>${fmtVN(n1.CF, 1)} tr.đ</strong></div>
+          <div class="step-line mono">NPV (r=${fmtVN(ts.r, 1)}%) = <strong>${fmtVN(kq.NPV, 1)} tr.đ</strong> ; IRR = <strong>${kq.IRR !== null ? fmtVN(kq.IRR, 2) + '%' : 'N/A'}</strong> ; Hoàn vốn = <strong>${fmtVN(kq.T_hv, 2)} năm</strong> (Chiết khấu: <strong>${fmtVN(kq.T_hv_ck, 2)} năm</strong>)</div>
+        </div>
+      `;
+
+      thuyetMinhText = [
+        'T6 – KINH TẾ XÂY DỰNG: TỔNG MỨC ĐẦU TƯ & HIỆU QUẢ DỰ ÁN',
+        `Mức 1) C_máy = ${mayExpr} = ${fmtVN(kq.C_may, 0)} tr.đ`,
+        `Mức 2) DT (100% cs) = ${fmtVN(ts.SL, 0)} × ${fmtVN(ts.p, 0)} / 1000 = ${fmtVN(kq.DT_100, 0)} tr.đ`,
+        `Mức 3) G_xd = ${fmtVN(kq.G_xd, 1)} ; G_tb = ${fmtVN(kq.G_tb, 1)} => G_tt = ${fmtVN(kq.G_tt, 2)} tr.đ => TMĐT = ${fmtVN(kq.TMDT, 2)} tr.đ`,
+        `Hiệu quả) NPV = ${fmtVN(kq.NPV, 1)} tr.đ ; IRR = ${kq.IRR !== null ? fmtVN(kq.IRR, 2) + '%' : 'N/A'} ; Hoàn vốn = ${fmtVN(kq.T_hv, 2)} năm (CK: ${fmtVN(kq.T_hv_ck, 2)} năm)`
+      ].join('\n');
+    }
+
+    // =========================================================================
+    // PHẦN 6: GẮN SỰ KIỆN & KHỞI CHẠY
+    // =========================================================================
+    function apDungMode(mode) {
+      document.documentElement.setAttribute('data-mode', mode);
+      try { localStorage.setItem('t6_mode', mode); } catch (e) {}
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.modeVal === mode));
+      document.getElementById('headerSub').textContent = mode === 'manager'
+        ? 'Chế độ Quản lý & Kỹ thuật · Hỗ trợ nộp bài tập về nhà & xuất JSON'
+        : 'Chế độ Dự án Liên ngành · Bức tranh kết nối 6 ngành, kịch bản What-If & biểu đồ trực quan';
+    }
+
+    function apDungTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('t6_theme', theme); } catch (e) {}
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.themeVal === theme));
+    }
+
+    function ganSuKien() {
+      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => apDungMode(b.dataset.modeVal)));
+      document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => apDungTheme(b.dataset.themeVal)));
+
+      document.getElementById('btnDsPersonal').addEventListener('click', () => napBoSoLieu('personal'));
+      document.getElementById('btnDsSample').addEventListener('click', () => napBoSoLieu('sample'));
+
+      // Nút sao chép số ở Bảng Đáp số 3 Mức
+      document.querySelectorAll('[data-copy-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = document.getElementById(btn.dataset.copyTarget).textContent;
+          copyText(val, `Đã sao chép số: ${val}`);
+        });
+      });
+
+      // 6 con trượt What-If & các ô tham số
+      ['sl_p','sl_SL','sl_r','sl_kNVL','sl_capex','sl_n'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => capNhatToanBo(id === 'sl_capex'));
+      });
+
+      ['in_directGxd','in_directGtb','in_kKhac','in_kQLDA','in_kTV','in_kCK','in_tVAT','in_kDP','in_NLD','in_w','in_E','in_pd','in_kBT','in_tN'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => capNhatToanBo(false));
+      });
+
+      document.getElementById('btnResetSliders').addEventListener('click', () => napBoSoLieu(activeDataset));
+
+      // 4 kịch bản thử nhanh
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pr = btn.dataset.preset;
+          if (pr === 'base') { napBoSoLieu(activeDataset); return; }
+          const curP = activeDataset === 'personal' ? 350 : 300;
+          if (pr === 'loss') {
+            document.getElementById('sl_p').value = activeDataset === 'personal' ? 200 : 260;
+          } else if (pr === 'breakeven' && kqHienTai && kqHienTai.pHoaVon !== null) {
+            document.getElementById('sl_p').value = Math.round(kqHienTai.pHoaVon);
+          } else if (pr === 'optimistic') {
+            document.getElementById('sl_p').value = Math.round(curP * 1.1);
+          }
+          capNhatToanBo(false);
+        });
+      });
+
+      // Nguồn G_xd, G_tb
+      document.getElementById('sourceToggle').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-src]');
+        if (!b) return;
+        datNguonG(b.dataset.src);
+        capNhatToanBo(true);
+      });
+
+      // Donut toggle & Sensitivity click
+      document.getElementById('donutToggle').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-donut]');
+        if (!b) return;
+        donutView = b.dataset.donut;
+        document.querySelectorAll('#donutToggle button').forEach(x => x.classList.toggle('active', x === b));
+        veDonut(kqHienTai);
+      });
+
+      document.getElementById('svgSensitivity').addEventListener('click', (e) => {
+        const rect = e.target.closest('[data-apply-p]');
+        if (!rect) return;
+        document.getElementById('sl_p').value = Math.round(parseFloat(rect.getAttribute('data-apply-p')));
+        capNhatToanBo(false);
+      });
+
+      // Sơ đồ 6 ngành Mode 2
+      document.getElementById('deptCardsGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.dept-card[data-dept]');
+        if (card) moNganKeoNganh(card.dataset.dept);
+      });
+      document.getElementById('btnCloseDrawer').addEventListener('click', () => {
+        nganhDangMo = null;
+        document.getElementById('deptDrawer').classList.remove('show');
+        document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('active'));
+      });
+
+      // Bảng 5 máy sản xuất
+      document.getElementById('btnAddMay').addEventListener('click', () => {
+        dsMay.push({ ten: 'Máy mới', sl: 1, dg: 500 });
+        capNhatToanBo(true);
+      });
+      const mayBody = document.getElementById('mayTableBody');
+      mayBody.addEventListener('input', (e) => {
+        const tr = e.target.closest('tr[data-midx]');
+        if (!tr) return;
+        const idx = Number(tr.dataset.midx), f = e.target.dataset.mf;
+        if (!f || !dsMay[idx]) return;
+        dsMay[idx][f] = f === 'ten' ? e.target.value : docSo(e.target.value, 0);
+        capNhatToanBo(false);
+        const tt = tr.querySelector(`[data-mtt="${idx}"]`);
+        if (tt) tt.textContent = fmtVN(kqHienTai.chiTietMay[idx].tt, 1);
+      });
+      mayBody.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-mdel]');
+        if (!del) return;
+        dsMay.splice(Number(del.dataset.mdel), 1);
+        capNhatToanBo(true);
+      });
+
+      // Bảng 29 hạng mục
+      document.getElementById('filterGroup').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-fgrp]');
+        if (!b) return;
+        locNhom = b.dataset.fgrp;
+        document.querySelectorAll('#filterGroup button').forEach(x => x.classList.toggle('active', x === b));
+        veBang29(kqHienTai);
+      });
+      document.getElementById('btnAddRow29').addEventListener('click', () => {
+        dsHangMuc.push({ ma: `HM-${dsHangMuc.length + 1}`, ten: 'Hạng mục mới', nhom: 'xay-dung', nganh: 'T5', dv: 'bộ', kl: 1, dg: 0 });
+        capNhatToanBo(true);
+      });
+      document.getElementById('btnReset29').addEventListener('click', () => {
+        dsHangMuc = DU_LIEU_29_HM.map(x => ({ ...x }));
+        capNhatToanBo(true);
+      });
+      const hmBody = document.getElementById('itemsTableBody');
+      hmBody.addEventListener('input', (e) => {
+        const tr = e.target.closest('tr[data-idx]');
+        if (!tr) return;
+        const idx = Number(tr.dataset.idx), f = e.target.dataset.f;
+        if (!f || !dsHangMuc[idx]) return;
+        dsHangMuc[idx][f] = (f === 'kl' || f === 'dg') ? docSo(e.target.value, 0) : e.target.value;
+        capNhatToanBo(false);
+        const hm = kqHienTai.chiTietHM[idx];
+        const tt = tr.querySelector(`[data-tt="${idx}"]`);
+        if (tt) tt.textContent = fmtVN(hm.thanhTien, 2);
+      });
+      hmBody.addEventListener('change', (e) => {
+        if (e.target.dataset.f === 'nhom') {
+          const idx = Number(e.target.closest('tr[data-idx]').dataset.idx);
+          dsHangMuc[idx].nhom = e.target.value;
+          capNhatToanBo(true);
+        }
+      });
+      hmBody.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del]');
+        if (!del) return;
+        dsHangMuc.splice(Number(del.dataset.del), 1);
+        capNhatToanBo(true);
+      });
+
+      // Sao chép thuyết minh & Xuất JSON
+      document.getElementById('btnCopySteps').addEventListener('click', () => copyText(thuyetMinhText, 'Đã sao chép thuyết minh!'));
+
+      document.getElementById('btnCopySampleJson').addEventListener('click', () => {
+        const kqMau = tinhToan({
+          mayList: MAY_MAU_CHUAN,
+          hangMuc: DU_LIEU_29_HM,
+          source: 'table29',
+          thamSo: { kKhac:15, kQLDA:2, kTV:5, kCK:3, tVAT:10, kDP:10, SL:144000, p:300, kNVL:60, NLD:40, w:12, E:766483.2, pd:2500, kBT:2, cs1:70, cs2:90, n:10, r:10, tN:20, capexScale:100 }
+        });
+        copyText(JSON.stringify(taoJsonChuan(kqMau), null, 2), 'Đã sao chép JSON bộ số mẫu chuẩn (Mục 3)!');
+      });
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(taoJsonChuan(kqHienTai), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'kinh-te.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let m = 'manager', t = 'light';
+      try { m = localStorage.getItem('t6_mode') || 'manager'; t = localStorage.getItem('t6_theme') || 'light'; } catch (e) {}
+      apDungMode(m);
+      apDungTheme(t);
+      ganSuKien();
+      napBoSoLieu('sample'); // Mặc định mở ngay Bộ số mẫu chuẩn (29 hạng mục) để xuất JSON đúng 100%
+    });
+  </script>
+</body>
+</html>
